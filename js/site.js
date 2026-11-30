@@ -1,0 +1,112 @@
+/* CohaLinkk – animations du site (v3). Aucune dépendance. */
+(function () {
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* En-tête : ombre au scroll */
+  var top = document.querySelector('.top');
+  function onScroll() { if (top) top.classList.toggle('is-scrolled', window.scrollY > 10); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Menu mobile */
+  var burger = document.querySelector('.burger');
+  var mnav = document.getElementById('mnav');
+  if (burger && mnav) {
+    burger.addEventListener('click', function () {
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', open ? 'false' : 'true');
+      mnav.hidden = open;
+    });
+    mnav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { mnav.hidden = true; burger.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  /* Compteurs */
+  function count(el) {
+    var end = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce || isNaN(end)) { el.textContent = end; return; }
+    var start = null, dur = 1600;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* Apparitions, surlignage, frise, compteurs : un seul observateur */
+  var targets = document.querySelectorAll('.reveal, .hl, .story, [data-count]');
+  if (!('IntersectionObserver' in window) || reduce) {
+    targets.forEach(function (el) {
+      el.classList.add('is-on');
+      if (el.hasAttribute('data-count')) el.textContent = el.getAttribute('data-count');
+    });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add('is-on');
+        if (el.hasAttribute('data-count')) count(el);
+        io.unobserve(el);
+      });
+    }, { threshold: 0.35, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Téléphone 3D : suit la souris sur ordinateur, réagit au défilement partout */
+  var phone = document.querySelector('.phone-wrap');
+  var stage = document.querySelector('.stage');
+  if (phone && stage && !reduce) {
+    var base = { rx: 8, ry: -22 }, mouse = { x: 0, y: 0 }, scrollTilt = 0, ticking = false;
+    function apply() {
+      ticking = false;
+      phone.style.setProperty('--rx', (base.rx - mouse.y * 10 + scrollTilt * 0.6) + 'deg');
+      phone.style.setProperty('--ry', (base.ry + mouse.x * 18 + scrollTilt) + 'deg');
+    }
+    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
+    if (window.matchMedia('(hover: hover)').matches) {
+      window.addEventListener('pointermove', function (e) {
+        mouse.x = (e.clientX / window.innerWidth) - 0.5;
+        mouse.y = (e.clientY / window.innerHeight) - 0.5;
+        queue();
+      }, { passive: true });
+    }
+    window.addEventListener('scroll', function () {
+      var r = stage.getBoundingClientRect();
+      var p = Math.max(-1, Math.min(1, r.top / window.innerHeight));
+      scrollTilt = p * -14;
+      queue();
+    }, { passive: true });
+  }
+
+  /* Vidéo : lecture seulement quand elle est visible */
+  var video = document.querySelector('.phone video');
+  if (video) {
+    if (reduce) { video.removeAttribute('autoplay'); video.pause(); }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+          else video.pause();
+        });
+      }, { threshold: 0.2 }).observe(video);
+    }
+  }
+
+  /* QR code de téléchargement (bibliothèque qrcode-generator, chargée par la page) */
+  var qr = document.querySelector('[data-qr]');
+  if (qr && window.qrcode) {
+    var q = window.qrcode(0, 'M');
+    q.addData(qr.getAttribute('data-qr'));
+    q.make();
+    qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    var svg = qr.querySelector('svg');
+    if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code vers la page de téléchargement de CohaLinkk'); }
+  }
+})();
