@@ -125,3 +125,18 @@
     if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code vers la page de téléchargement de CohaLinkk'); }
   }
 })();
+
+/* CTA de téléchargement collant sur mobile : visible après le premier écran, masqué près du pied de page */
+(function () {
+  if (!/(index|colocataire|proprietaire|blog|faq|presse)?\.html$|\/$/.test(location.pathname)) return;
+  var a = document.createElement('a');
+  a.className = 'sticky-cta'; a.href = 'app.html'; a.textContent = "Télécharger l'app";
+  document.body.appendChild(a);
+  var foot = document.querySelector('.foot'), cta = document.querySelector('.cta');
+  function upd() {
+    var y = window.scrollY, vh = window.innerHeight, hide = false;
+    [foot, cta].forEach(function (el) { if (el && el.getBoundingClientRect().top < vh) hide = true; });
+    a.classList.toggle('is-on', y > 500 && !hide);
+  }
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+})();

@@ -221,3 +221,12 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 @media (max-width:860px){#blog .hero{padding:40px 24px;border-radius:32px}}
 #blog.wrap{margin-left:auto;margin-right:auto;max-width:1200px;padding-left:32px;padding-right:32px}
 @media (max-width:640px){#blog.wrap{padding-left:16px;padding-right:16px}}
+
+/* Ajustements v3 : sobriété */
+#blog .hero{padding:44px 48px;border-radius:24px}
+#blog .hero h1{font-size:clamp(28px,3.4vw,42px);line-height:1.1;max-width:720px}
+#blog .hero p{max-width:620px;font-size:17px}
+#blog h2.sec{font-size:clamp(22px,2.4vw,28px);margin:48px 0 18px}
+#blog #g-top{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+#blog .card .img{border-radius:16px}
+@media(max-width:700px){#blog .hero{padding:28px 22px}}
