@@ -97,6 +97,21 @@
         });
       }, { threshold: 0.2 }).observe(video);
     }
+    /* Notifications autour du téléphone : affichées selon le moment de la vidéo */
+    var notifs = Array.prototype.slice.call(document.querySelectorAll('.notif[data-from]'));
+    if (notifs.length && !reduce) {
+      var sync = function () {
+        var t = video.currentTime;
+        notifs.forEach(function (n) {
+          var on = t >= parseFloat(n.dataset.from) && t < parseFloat(n.dataset.to);
+          if (on !== n.classList.contains('is-on')) n.classList.toggle('is-on', on);
+        });
+        if (!video.paused) requestAnimationFrame(sync);
+      };
+      video.addEventListener('play', function () { requestAnimationFrame(sync); });
+      video.addEventListener('seeked', sync);
+      if (!video.paused) requestAnimationFrame(sync);
+    }
   }
 
   /* QR code de téléchargement (bibliothèque qrcode-generator, chargée par la page) */
