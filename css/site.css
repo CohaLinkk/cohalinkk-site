@@ -483,3 +483,4 @@ a.press-card:hover{color:var(--ink);border-color:var(--blue);transform:translate
 .form .hint{color:var(--muted-2);font-size:14px}
 @media(max-width:860px){.legal-grid{grid-template-columns:1fr;gap:24px}.legal-toc{position:static}.form .two{grid-template-columns:1fr}}
 .dl img{border-radius:18px}
+.legal p{margin:0 0 .7em}.legal h4{font-size:16px;margin:18px 0 6px}
