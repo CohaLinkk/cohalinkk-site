@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog – Conseils et guides pour réussir sa colocation | CohaLinkk</title>
+<meta name="description" content="Conseils concrets, chiffres à jour, comparateur de loyers et modèles à télécharger pour les colocataires et les propriétaires.">
+<link rel="canonical" href="https://cohalinkk.fr/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog – Conseils et guides pour réussir sa colocation | CohaLinkk">
+<meta property="og:description" content="Conseils concrets, chiffres à jour, comparateur de loyers et modèles à télécharger pour les colocataires et les propriétaires.">
+<meta property="og:url" content="https://cohalinkk.fr/blog.html">
+<meta property="og:image" content="https://cohalinkk.fr/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E40AF">
+<link rel="icon" href="assets/v3/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="preload" href="assets/v3/coolvetica.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap" style="position:relative">
+    <div class="top-bar">
+      <a class="logo" href="index.html" aria-label="CohaLinkk – accueil"><img src="assets/v3/logo.svg" alt="" width="160" height="34"></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="colocataire.html">Colocataires</a>
+        <a href="proprietaire.html">Propriétaires</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="presse.html">Presse</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+      <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Menu mobile" hidden>
+      <a href="colocataire.html">Colocataires</a>
+      <a href="proprietaire.html">Propriétaires</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="presse.html">Presse</a>
+      <a href="faq.html">FAQ</a>
+      <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<div class="wrap" id="blog">
+<div id="home"><header class="hero">
+<h1>Colocataires, propriétaires : le blog pour réussir sa colocation</h1>
+<p>Trouver la bonne coloc, bien vivre à plusieurs, louer ton bien sans mauvaise surprise : des conseils concrets, des chiffres à jour et des modèles à télécharger.</p>
+</header>
+<div class="chips"><span class="on">Tous les articles</span><span>Colocataire</span><span>Propriétaire</span><span>Outils à télécharger</span><span>Actualité colocation</span><span>Marché immobilier</span></div>
+
+<section id="comparateur" class="cmp" aria-labelledby="cmp-t">
+<h2 class="sec" id="cmp-t">Comparer un loyer de colocation</h2>
+<p class="cmp-intro">Vérifie si le loyer d’une chambre est dans les prix du marché, ville par ville.</p>
+<form class="cmp-form" onsubmit="return false">
+<fieldset class="cmp-who"><legend>Je suis</legend><label><input type="radio" name="cmp-m" value="coloc" checked> colocataire</label><label><input type="radio" name="cmp-m" value="proprio"> propriétaire</label></fieldset>
+<div class="cmp-row">
+<label class="cmp-f"><span>Ville</span><select id="cmp-city"></select></label>
+<label class="cmp-f"><span id="cmp-rl">Loyer de l’annonce</span><span class="eur"><input id="cmp-rent" type="number" inputmode="numeric" min="0" step="5" placeholder="450"><i>€ / mois</i></span></label>
+<label class="cmp-f"><span>Surface</span><select id="cmp-sf"><option value="petite">Moins de 10 m²</option><option value="moyenne" selected>10 à 14 m²</option><option value="grande">15 m² et plus</option></select></label>
+<label class="cmp-f"><span>Emplacement</span><select id="cmp-loc"><option value="excentre">Excentré</option><option value="desservi" selected>Bien desservi</option><option value="centre">Centre ou facs</option></select></label>
+</div>
+<div class="cmp-ck">
+<label><input type="checkbox" id="cmp-sdb"> Salle de bain privée</label>
+<label><input type="checkbox" id="cmp-vide"> Logement non meublé</label>
+<label><input type="checkbox" id="cmp-chk"> Charges en plus du loyer</label>
+<span class="cmp-chgw" hidden><span class="eur"><input id="cmp-chg" type="number" inputmode="numeric" min="0" step="5" placeholder="60" aria-label="Montant des charges par mois"><i>€ / mois</i></span></span>
+</div>
+</form>
+<div class="cmp-res" aria-live="polite"></div>
+<div class="cmp-cities"><h3>Loyer moyen d’une chambre par ville</h3><div class="cmp-bars" id="cmp-bars"></div></div>
+</section>
+<h2 class="sec">Derniers articles</h2>
+<div class="grid" id="g-top"></div>
+<h2 class="sec">Par ville</h2>
+<div class="vil" id="vil"></div>
+<section class="tlse"><div class="head"><h2 id="cityname">Toulouse</h2></div><div class="grid" id="g-city"></div></section>
+<h2 class="sec">Tous nos articles</h2>
+<div class="grid" id="g-all"></div>
+
+
+
+<section id="faq"><h2 class="sec">Questions fréquentes</h2><div class="vil" id="ftabs"></div><div class="fq" id="fqx"></div></section>
+</div>
+<div id="art" hidden></div>
+<section class="news" hidden>
+<div><h2>Reçois des conseils adaptés à ton profil</h2><p>Un email par mois, sans spam : les articles faits pour ton profil et les nouveautés de l’app. Désinscription en un clic.</p></div>
+<form id="nl" novalidate><fieldset class="who"><legend>Je suis…</legend><label><input type="checkbox" name="who" value="coloc"> colocataire</label><label><input type="checkbox" name="who" value="proprio"> propriétaire</label></fieldset><div class="row"><input type="email" placeholder="Ton adresse email" aria-label="Email" required><button>Je m’abonne</button></div><p class="nlmsg" role="status" aria-live="polite"></p><p class="rgpd">Ton adresse sert uniquement à t’envoyer la newsletter de CohaLinkk. Tu peux te désinscrire à tout moment grâce au lien présent dans chaque email. <a href="#" data-l="confidentialite">Politique de confidentialité</a></p></form>
+</section>
+<section class="end">
+<h2>Une coloc à trouver ou un bien à louer ? CohaLinkk t’accompagne.</h2>
+<a class="btn" href="#" data-l="app">Télécharger l’app</a>
+</section>
+
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="assets/v3/logo-blanc.svg" alt="CohaLinkk" width="180" height="38" style="height:40px;width:auto">
+        <p class="foot-tag">La coloc qui te <span>ressemble.</span></p>
+        <div class="socials">
+          <a href="https://www.instagram.com/cohalinkk/" aria-label="CohaLinkk sur Instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@cohalinkk" aria-label="CohaLinkk sur TikTok"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>
+          <a href="https://www.linkedin.com/company/cohalinkk/" aria-label="CohaLinkk sur LinkedIn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61577775392202" aria-label="CohaLinkk sur Facebook"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7.5a.5.5 0 0 1 .5-.5H15z"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="L'app"><b>L'app</b><a href="colocataire.html">Colocataires</a><a href="proprietaire.html">Propriétaires</a><a href="app.html">Télécharger</a><a href="faq.html">FAQ</a></nav>
+      <nav aria-label="CohaLinkk"><b>CohaLinkk</b><a href="index.html#mission">Notre mission</a><a href="blog.html">Blog</a><a href="presse.html">Presse</a><a href="contact.html">Contact</a></nav>
+      <nav aria-label="Informations légales"><b>Légal</b><a href="mentions-legales.html">Mentions légales</a><a href="cgu.html">CGU / CGV</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
+    </div>
+    <div class="foot-bottom"><span>© 2026 CohaLinkk · Tous droits réservés</span><span>Fait avec soin, en France</span></div>
+  </div>
+</footer>
+
+<script src="js/site.js" defer></script>
+<script src="js/blog.js" defer></script>
+</body>
+</html>
