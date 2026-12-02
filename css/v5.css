@@ -250,3 +250,11 @@ p{color:var(--muted)}
 .mission .backers{margin-top:44px}
 @media(max-width:1020px){.mission-grid{grid-template-columns:1fr;gap:36px}.m-intro{position:static}.m-intro .photo img{height:260px}.press-logos a{min-width:140px}}
 @media(max-width:640px){.proof5{gap:24px}.press-logos a{min-width:calc(50% - 8px);padding:12px 10px 8px}.q{padding:14px}}
+
+/* Étape active : titre et numéro en bleu */
+.steps5-list h3{transition:color .35s}
+.steps5-list li.is-active h3{color:var(--blue)}
+.steps5-list li.is-active .n{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps5-list li.is-active{opacity:1}
+.steps5-list li:not(.is-active) .n{border-color:var(--muted-2);color:var(--muted-2)}
+@media(min-width:1021px){.steps5-list li:last-child{min-height:62vh}}

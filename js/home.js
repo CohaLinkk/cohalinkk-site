@@ -7,12 +7,19 @@
     steps.forEach(function (li, k) { li.classList.toggle('is-active', k === i); });
     imgs.forEach(function (im, k) { im.classList.toggle('is-active', k === i); });
   }
-  if (steps.length && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) setStep(+en.target.getAttribute('data-i')); });
-    }, { rootMargin: '-42% 0px -42% 0px' });
-    steps.forEach(function (li) { io.observe(li); });
-    steps.forEach(function (li) { li.addEventListener('click', function () { setStep(+li.getAttribute('data-i')); }); });
+  if (steps.length) {
+    var cur = -1, ticking = false;
+    var update = function () {
+      ticking = false;
+      var line = window.innerHeight * 0.5, idx = 0;
+      steps.forEach(function (li, k) { if (li.getBoundingClientRect().top < line) idx = k; });
+      if (idx !== cur) { cur = idx; setStep(idx); }
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    steps.forEach(function (li) { li.addEventListener('click', function () { cur = +li.getAttribute('data-i'); setStep(cur); }); });
+    update();
   }
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg [role="tab"]'));
