@@ -34,4 +34,30 @@
       }
     });
   });
+
+  /* Chiffres clés : compteur qui monte au survol et à l'arrivée à l'écran */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(el) {
+    var num = el.querySelector('.pnum'), to = +el.getAttribute('data-n'), pre = el.getAttribute('data-pre') || '';
+    if (reduce || el._busy) return;
+    el._busy = true; el.classList.remove('is-run'); void el.offsetWidth; el.classList.add('is-run');
+    var t0 = performance.now(), d = 1100;
+    (function tick(now) {
+      var k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      num.textContent = pre + Math.round(to * e);
+      if (k < 1) requestAnimationFrame(tick);
+      else { el._busy = false; setTimeout(function () { el.classList.remove('is-run'); }, 300); }
+    })(t0);
+  }
+  var stats = Array.prototype.slice.call(document.querySelectorAll('.pstat'));
+  stats.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { run(el); });
+    el.addEventListener('focus', function () { run(el); });
+  });
+  if (stats.length && 'IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { run(e.target); so.unobserve(e.target); } });
+    }, { threshold: .6 });
+    stats.forEach(function (el) { so.observe(el); });
+  }
 })();
