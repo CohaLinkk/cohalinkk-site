@@ -342,13 +342,13 @@ p{color:var(--muted)}
 .city-chips li.more{border-style:dashed;color:var(--muted);background:transparent}
 .geo-find{margin:0 0 22px;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .geo.all .geo-find{opacity:1;transform:none;pointer-events:auto}
-.gf-q{margin:0 0 8px;font:400 20px/1.2 var(--display);color:var(--navy)}
+.gf-q{margin:0 0 8px;font:400 22px/1.2 var(--display);color:var(--navy);max-width:30ch}
 .gf-box{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--navy);border-radius:40px;padding:6px 6px 6px 16px;color:var(--navy);text-decoration:none;max-width:520px;box-shadow:0 8px 24px rgba(11,22,64,.07);transition:box-shadow .2s,transform .2s}
 .gf-box:hover{box-shadow:0 12px 30px rgba(30,64,175,.18);transform:translateY(-2px)}
 .gf-ic{display:inline-flex;color:var(--blue)}
 .gf-t{flex:1;color:var(--muted-2);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gf-b{background:var(--blue);color:#fff;border-radius:30px;padding:10px 16px;font-weight:600;font-size:14.5px;white-space:nowrap}
-.gf-s{margin:8px 0 0 6px;font-size:13.5px;color:var(--muted)}
+.gf-s{margin:0 0 14px;font-size:15px;color:var(--muted);max-width:46ch}.gf-btn{display:inline-flex}
 .geo-nums{display:flex;gap:40px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--rule)}
 .geo-nums .fig,.geo-nums .fig:first-child{padding:0;border:0}
 .geo-nums .fig b{font-size:clamp(28px,3vw,38px)}
@@ -374,7 +374,6 @@ p{color:var(--muted)}
 .geo-copy .lead{display:none}
 .geo-count{margin:0 0 8px}.geo-count b{font-size:38px}
 .city-chips{gap:6px;margin-bottom:12px}.city-chips li{padding:5px 10px;font-size:13px}
-.gf-t{display:none}.gf-box{padding:5px 5px 5px 14px}.gf-b{padding:9px 14px}.gf-ic{flex:1}.gf-q{font-size:17px}
-.gf-s,.geo-nums{display:none}
+.gf-q{font-size:18px}.gf-s{font-size:14px;margin-bottom:10px}.geo-nums{display:none}
 }
 @media(prefers-reduced-motion:reduce){.geo{height:auto}.geo-pin{position:static;height:auto;padding:64px 0}.city-chips li,.geo-find{opacity:1;transform:none;pointer-events:auto;transition:none}.fmap .pt{transition:none;transform:scale(1)}.fmap text{opacity:1;transition:none}.geo .pulse{animation:none!important}}
