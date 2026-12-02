@@ -93,7 +93,7 @@
   function upd() {
     var r = geo.getBoundingClientRect(), vh = window.innerHeight;
     var span = r.height - vh;
-    var p = reduce ? 1 : Math.max(0, Math.min(1, (-r.top + vh * .05) / (span * .82)));
+    var p = reduce ? 1 : Math.max(0, Math.min(1, (-r.top + vh * .05) / (span * .5)));
     var shown = Math.min(N, Math.floor(p * (N + 0.999) ));
     items.forEach(function (el) {
       var i = el.getAttribute('data-i');
