@@ -378,3 +378,9 @@ p{color:var(--muted)}
 .gf-own{color:#C6F36D;font-weight:500;font-size:14.5px;text-decoration:none;position:relative;border-bottom:1px solid rgba(198,243,109,.4)}
 .gf-own:hover{border-color:#C6F36D}
 @media(max-width:900px){.geo-find{padding:18px 18px 16px;margin-top:6px;border-radius:18px}.gf-pill{margin-bottom:8px;font-size:12px}.gf-q{font-size:22px}.gf-s{display:none}.geo-find .stores{margin-bottom:10px}.geo-find .store{min-height:46px;padding:6px 12px 6px 10px}.geo-find .store b{font-size:15px}.gf-own{font-size:13px}}
+
+/* Presse : titre harmonisé */
+.press{padding:56px 0 52px}
+.press .wrap{flex-direction:column;align-items:center;gap:26px}
+.press .press-h{margin:0;text-align:center;font-weight:400;color:var(--navy)}
+@media(max-width:640px){.press{padding:40px 0 36px}.press .press-h{font-size:26px}}
