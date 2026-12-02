@@ -55,7 +55,7 @@
 <section class="section" style="padding-top:48px"><div class="wrap contact-grid">
 <aside class="contact-aside">
   <div class="box"><h3>Tes droits</h3><p>Accès, rectification, suppression, opposition, portabilité : utilise ce formulaire pour toute demande liée à tes données personnelles.</p></div>
-  <div class="box"><h3>Besoin d'aide ?</h3><p>Écris-nous à <a href="mailto:privacy@cohalinkk.fr">privacy@cohalinkk.fr</a>. Pour savoir comment on traite tes données, lis notre <a href="politique-confidentialite.html">politique de confidentialité</a>.</p></div>
+  <div class="box"><h3>Besoin d'aide ?</h3><p>Écris-nous à <a href="mailto:contact@cohalinkk.fr">contact@cohalinkk.fr</a>. Pour savoir comment on traite tes données, lis notre <a href="politique-confidentialite.html">politique de confidentialité</a>.</p></div>
 </aside>
 <form class="form" id="privacy-form" action="/api/contact" method="post" novalidate>
   <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -102,7 +102,7 @@
     if(!f.rgpd_consent.checked){say("Coche la case pour accepter le traitement de tes données.");return}
     btn.disabled=true;say("Envoi en cours…",true);
     fetch(f.action,{method:"POST",body:new FormData(f)}).then(function(r){if(!r.ok)throw new Error(r.status);f.reset();n.textContent="0";say("Demande envoyée. Notre équipe te répond dans les meilleurs délais.",true)})
-    .catch(function(){say("Erreur lors de l'envoi. Réessaie ou écris-nous à privacy@cohalinkk.fr.")}).then(function(){btn.disabled=false});
+    .catch(function(){say("Erreur lors de l'envoi. Réessaie ou écris-nous à contact@cohalinkk.fr.")}).then(function(){btn.disabled=false});
   });
 })();
 </script>
