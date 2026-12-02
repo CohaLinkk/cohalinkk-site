@@ -81,14 +81,29 @@
   }
 })();
 
-/* Carte : apparition au scroll, villes liées entre puces et points */
+/* Carte : les villes apparaissent au fil du défilement, puis recherche */
 (function () {
   var geo = document.querySelector('.geo');
   if (!geo) return;
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { geo.classList.add('is-on'); io.disconnect(); } }); }, { threshold: .35 });
-    io.observe(geo);
-  } else { geo.classList.add('is-on'); }
+  var items = geo.querySelectorAll('.city[data-i], .city-chips li');
+  var more = geo.querySelector('.city-chips .more');
+  var num = document.getElementById('geoN');
+  var N = geo.querySelectorAll('.city').length;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function upd() {
+    var r = geo.getBoundingClientRect(), vh = window.innerHeight;
+    var span = r.height - vh;
+    var p = reduce ? 1 : Math.max(0, Math.min(1, (-r.top + vh * .05) / (span * .82)));
+    var shown = Math.min(N, Math.floor(p * (N + 0.999) ));
+    items.forEach(function (el) {
+      var i = el.getAttribute('data-i');
+      if (i !== null) el.classList.toggle('on', +i < shown);
+    });
+    var all = shown >= N;
+    if (more) more.classList.toggle('on', all);
+    geo.classList.toggle('all', all);
+    if (num) num.textContent = all ? '15' : String(Math.round(15 * shown / N));
+  }
   function hot(name, on) {
     geo.querySelectorAll('[data-city="' + name + '"]').forEach(function (el) { el.classList.toggle('is-hot', on); });
   }
@@ -99,4 +114,8 @@
     el.addEventListener('focus', function () { hot(n, true); });
     el.addEventListener('blur', function () { hot(n, false); });
   });
+  var t = false;
+  addEventListener('scroll', function () { if (!t) { t = true; requestAnimationFrame(function () { t = false; upd(); }); } }, { passive: true });
+  addEventListener('resize', upd);
+  upd();
 })();
