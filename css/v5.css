@@ -326,3 +326,31 @@ p{color:var(--muted)}
   .steps5-list .n{flex-basis:30px;height:30px;font-size:14px}
 }
 @media(max-width:1020px){.steps5>.wrap.steps5-grid{top:72px;height:calc(100vh - 72px)}.sticky-phone{margin-top:6px}}
+
+/* ===== Carte de France ===== */
+.geo{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--paper)}
+.geo .wrap{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}
+.geo-copy .lead{margin:14px 0 22px}
+.city-chips{list-style:none;margin:0 0 30px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.city-chips li{padding:8px 14px;border:1px solid var(--rule);border-radius:30px;background:#fff;font-weight:500;font-size:15px;cursor:default;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.city-chips li[data-city]:hover,.city-chips li.is-hot{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px)}
+.city-chips li.more{border-style:dashed;color:var(--muted);background:transparent}
+.geo-nums{display:flex;gap:44px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--rule)}
+.geo-nums .fig,.geo-nums .fig:first-child{padding:0;border:0}
+.geo-nums .fig b{font-size:clamp(34px,3.6vw,46px)}
+.geo-map{position:relative;max-width:460px;margin-left:auto;width:100%}
+.fmap{width:100%;height:auto;display:block;overflow:visible}
+.fmap .land{fill:#E6ECFF;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.fmap .city{outline:none;cursor:default}
+.fmap .pt{fill:var(--blue);stroke:#fff;stroke-width:3;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.4) var(--d,0s),fill .2s}
+.fmap .pulse{fill:rgba(198,243,109,.75);transform-box:fill-box;transform-origin:center;opacity:0}
+.fmap text{font:500 22px var(--body);fill:var(--navy);opacity:0;transition:opacity .4s ease calc(var(--d,0s) + .25s)}
+.geo.is-on .pt{transform:scale(1)}
+.geo.is-on .fmap text{opacity:1}
+.geo.is-on .pulse{animation:pulsem 2.6s ease-out infinite;animation-delay:calc(var(--d,0s) + .6s)}
+@keyframes pulsem{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
+.fmap .city:hover .pt,.fmap .city.is-hot .pt,.fmap .city:focus-visible .pt{fill:var(--navy);transform:scale(1.35)}
+.fmap .city:hover text,.fmap .city.is-hot text{font-weight:700}
+.map-note{position:absolute;left:0;bottom:4%;padding:8px 14px;border-radius:30px;background:#C6F36D;color:var(--navy);font-weight:700;font-size:15px}
+@media(max-width:900px){.geo .wrap{grid-template-columns:1fr!important;gap:32px}.geo-map{max-width:380px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.fmap .pt{transition:none;transform:scale(1)}.fmap text{opacity:1;transition:none}.geo .pulse{animation:none!important}}

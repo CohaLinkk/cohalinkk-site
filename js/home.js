@@ -80,3 +80,23 @@
     stats.forEach(function (el) { so.observe(el); });
   }
 })();
+
+/* Carte : apparition au scroll, villes liées entre puces et points */
+(function () {
+  var geo = document.querySelector('.geo');
+  if (!geo) return;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { geo.classList.add('is-on'); io.disconnect(); } }); }, { threshold: .35 });
+    io.observe(geo);
+  } else { geo.classList.add('is-on'); }
+  function hot(name, on) {
+    geo.querySelectorAll('[data-city="' + name + '"]').forEach(function (el) { el.classList.toggle('is-hot', on); });
+  }
+  geo.querySelectorAll('[data-city]').forEach(function (el) {
+    var n = el.getAttribute('data-city');
+    el.addEventListener('mouseenter', function () { hot(n, true); });
+    el.addEventListener('mouseleave', function () { hot(n, false); });
+    el.addEventListener('focus', function () { hot(n, true); });
+    el.addEventListener('blur', function () { hot(n, false); });
+  });
+})();
