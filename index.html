@@ -20,6 +20,7 @@
 <link rel="preload" href="assets/v3/coolvetica.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/v4.css">
+<link rel="stylesheet" href="css/v5.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"CohaLinkk","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"installUrl":["https://apps.apple.com/fr/app/cohalinkk/id6747823273","https://play.google.com/store/apps/details?id=fr.cohalinkk.app"],"publisher":{"@type":"Organization","name":"CohaLinkk","url":"https://cohalinkk.fr"}}
 </script>
@@ -55,10 +56,11 @@
 
 <main id="contenu">
 
+
 <!-- ========== PREMIER ÉCRAN ========== -->
-<section class="hero" id="hero">
+<section class="hero hero5" id="hero">
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <p class="avail"><i aria-hidden="true"></i>Disponible sur iOS et Android</p>
       <h1>Le bon logement, avec <span class="hl">les bonnes personnes.</span></h1>
       <p class="lead">Ta chambre et tes futurs colocs, réunis au même endroit. Sans arnaque, sans prise de tête.</p>
@@ -75,7 +77,7 @@
       <p class="proof"><span>Déjà <strong>+500 utilisateurs</strong> dans <strong>+15 villes</strong> en France</span></p>
     </div>
 
-    <div class="stage">
+    <div class="stage"><div class="orbits" aria-hidden="true"><i></i><i></i><i></i><b class="o1"></b><b class="o2"></b></div>
             <div class="phone-wrap">
         <div class="phone-in">
           <div class="phone-float">
@@ -119,64 +121,73 @@
 </section>
 
 <!-- ========== COMMENT ÇA MARCHE ========== -->
-<section class="section how" id="etapes">
-  <div class="wrap split">
-    <div class="split-l reveal">
-      <h2 class="h2">Ta coloc idéale, en 3 étapes.</h2>
+<section class="section steps5" id="etapes" aria-labelledby="et-t">
+  <div class="wrap steps5-grid">
+    <div class="sticky-phone" aria-hidden="true">
+      <div class="sp-frame">
+        <img class="sp-img is-active" src="assets/v3/screen-filtres.webp" alt="" width="620" height="1342" loading="lazy">
+        <img class="sp-img" src="assets/v3/screen-dossier.webp" alt="" width="620" height="1342" loading="lazy">
+        <img class="sp-img" src="assets/v3/screen-room.webp" alt="" width="750" height="1630" loading="lazy">
+      </div>
+    </div>
+    <div class="steps5-copy">
+      <h2 class="h2" id="et-t">Ta coloc idéale, en trois étapes.</h2>
       <p class="lead">Du profil à la réservation, tout se passe dans la même app.</p>
+      <ol class="steps5-list">
+        <li class="is-active" data-i="0"><span class="n" aria-hidden="true">1</span><div><h3>Crée ton profil</h3><p>Ton rythme, tes habitudes, ce qui compte pour toi. En quelques minutes, l'app sait quel coloc tu es et te propose des profils compatibles.</p></div></li>
+        <li data-i="1"><span class="n" aria-hidden="true">2</span><div><h3>Dépose ton dossier, une fois</h3><p>Pièces, garants, justificatifs : un dossier unique, vérifié, que les propriétaires consultent directement.</p></div></li>
+        <li data-i="2"><span class="n" aria-hidden="true">3</span><div><h3>Échange et réserve</h3><p>Discute sans donner ton numéro, puis réserve ta chambre avec un paiement sécurisé.</p></div></li>
+      </ol>
       <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
     </div>
-    <ol class="steps-list"><li class="reveal" style="--d:0.0s"><span class="n" aria-hidden="true">1</span><div><h3>Crée ton profil</h3><p>Ton rythme, tes habitudes, ce qui compte pour toi. En quelques minutes, l'app sait quel coloc tu es.</p></div><img src="assets/v3/d-user.png" alt="" width="72" height="72" loading="lazy"></li><li class="reveal" style="--d:0.1s"><span class="n" aria-hidden="true">2</span><div><h3>Dépose ton dossier, une fois</h3><p>Pièces, garants, justificatifs : un dossier unique que les propriétaires consultent directement.</p></div><img src="assets/v3/d-docs.png" alt="" width="72" height="72" loading="lazy"></li><li class="reveal" style="--d:0.2s"><span class="n" aria-hidden="true">3</span><div><h3>Échange et réserve</h3><p>Discute sans donner ton numéro, puis réserve ta chambre avec un paiement sécurisé.</p></div><img src="assets/v3/d-card.png" alt="" width="72" height="72" loading="lazy"></li></ol>
   </div>
 </section>
 
-<!-- ========== COLOCATAIRE / PROPRIÉTAIRE ========== -->
-<section class="duo" aria-label="Pour qui ?">
-  <article class="profile profile--coloc">
-      
-      <h2>Tu cherches ta coloc ?</h2>
-      <ul class="checks">
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6F36D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Des colocs qui partagent ton mode de vie</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6F36D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Un dossier unique, envoyé en un clic</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C6F36D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Une messagerie sans partager ton numéro</li>
-      </ul>
-      <div class="profile-foot">
-        <a class="btn btn--white" href="colocataire.html">En savoir plus →</a>
-        <img src="assets/v3/photo-colocs.webp" alt="" width="210" height="136" loading="lazy">
+<!-- ========== POUR QUI ========== -->
+<section class="section who" aria-labelledby="who-t">
+  <div class="wrap">
+    <div class="who-head reveal">
+      <h2 class="h2" id="who-t">Une app, deux façons de s'en servir.</h2>
+      <div class="seg" role="tablist" aria-label="Choisir son profil">
+        <button type="button" role="tab" id="tab-coloc" aria-selected="true" aria-controls="pan-coloc">Je cherche une coloc</button>
+        <button type="button" role="tab" id="tab-proprio" aria-selected="false" aria-controls="pan-proprio" tabindex="-1">Je loue en colocation</button>
       </div>
-    </article>
-  <article class="profile profile--proprio">
-      
-      <h2>Vous louez en colocation ?</h2>
-      <ul class="checks">
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Publiez vos chambres gratuitement</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Des dossiers complets et vérifiés</li>
-        <li><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E40AF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Profils, documents et paiements au même endroit</li>
-      </ul>
-      <div class="profile-foot">
-        <a class="btn btn--blue" href="proprietaire.html">En savoir plus →</a>
-        <img class="doodle" src="assets/v3/d-home.png" alt="" width="120" height="120" loading="lazy">
+    </div>
+    <div class="who-box reveal">
+      <div class="who-pan is-on" role="tabpanel" id="pan-coloc" aria-labelledby="tab-coloc">
+        <div>
+          <h3>Trouve des colocs qui te ressemblent.</h3>
+          <ul class="checks">
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Des colocs qui partagent ton mode de vie</li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Un dossier unique, envoyé en un clic</li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Une messagerie sans partager ton numéro</li>
+          </ul>
+          <a class="btn btn--blue" href="colocataire.html">Découvrir côté colocataire</a>
+        </div>
+        <div class="who-shot"><img src="assets/v3/screen-annonce.webp" alt="Écran d'une annonce de chambre dans l'application" width="620" height="1342" loading="lazy"></div>
       </div>
-    </article>
+      <div class="who-pan" role="tabpanel" id="pan-proprio" aria-labelledby="tab-proprio" hidden>
+        <div>
+          <h3>Louez en colocation, en toute confiance.</h3>
+          <ul class="checks">
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Publiez vos chambres gratuitement</li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Des dossiers complets et vérifiés</li>
+            <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Profils, documents et paiements au même endroit</li>
+          </ul>
+          <a class="btn btn--blue" href="proprietaire.html">Découvrir côté propriétaire</a>
+        </div>
+        <div class="who-shot"><img src="assets/v3/screen-owner.webp" alt="Écran « Mes annonces » de l'application" width="739" height="1600" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ========== CHIFFRES ========== -->
-<section class="section figures" aria-labelledby="stats-t">
+<section class="figures5" aria-label="CohaLinkk en chiffres">
   <div class="wrap">
-    <h2 class="h2" id="stats-t">Une communauté qui s'étend, ville après ville.</h2>
-    <div class="stats-grid">
-        <div class="stat reveal"><b>+<span data-count="500">500</span></b><p>utilisateurs inscrits</p></div>
-        <div class="stat reveal" style="--d:.12s"><b>+<span data-count="15">15</span></b><p>villes en France</p></div>
-        <div class="stat reveal" style="--d:.24s"><b><span data-count="10">10</span></b><p>nouveaux inscrits par jour</p><small>en moyenne, sur les derniers mois</small></div>
-      </div>
-  </div>
-</section>
-
-<!-- ========== 3 BONNES RAISONS ========== -->
-<section class="section reasons-sec">
-  <div class="wrap">
-    <div class="reasons-head reveal"><h2 class="h2">3 bonnes raisons de passer par CohaLinkk.</h2><p class="lead">Chercher, échanger, déposer son dossier : une seule app pour toute la recherche.</p></div>
-    <div class="reasons"><div class="reason reveal" style="--d:0.0s"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M15.5 14.6c2.6.2 4.6 2 5.2 5.4"/></svg><h3>Des colocs compatibles</h3><p>Le matching compare vos modes de vie pour éviter les mauvaises surprises après l'emménagement.</p></div><div class="reason reveal" style="--d:0.1s"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Un cadre de confiance</h3><p>Annonces vérifiées, profils certifiés et paiement sécurisé : tu avances en confiance dès le premier clic.</p></div><div class="reason reveal" style="--d:0.2s"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2M9.5 7h5M9.5 10.5h5"/></svg><h3>Tout au même endroit</h3><p>Recherche, dossier, messagerie et réservation : plus besoin de jongler entre cinq sites et autant de mails.</p></div></div>
+    <div class="fig"><b>+<span data-count="500">500</span></b><p>utilisateurs inscrits</p></div>
+    <div class="fig"><b>+<span data-count="15">15</span></b><p>villes en France</p></div>
+    <div class="fig"><b><span data-count="10">10</span></b><p>nouveaux inscrits par jour, en moyenne sur les derniers mois</p></div>
   </div>
 </section>
 
@@ -185,62 +196,24 @@
   <div class="wrap">
     <div class="mission-grid">
       <div class="reveal">
-        <h2>Rendre la colocation plus <span class="hl">humaine</span>, plus simple et plus sûre.</h2>
+        <h2 class="h2">Rendre la colocation plus <span class="hl">humaine</span>, plus simple et plus sûre.</h2>
         <p class="lead">CohaLinkk, c'est l'histoire de deux sœurs qui ont vécu les limites de la colocation pendant leurs études, et qui ont décidé de créer l'outil qu'elles auraient aimé avoir.</p>
-        <a class="btn btn--ghost" href="a-propos.html" style="margin-top:20px">Découvrir notre histoire →</a>
+        <a class="btn btn--ghost" href="a-propos.html">Découvrir notre histoire</a>
       </div>
-      <figure class="photo reveal" style="--d:.15s;margin:0">
+      <figure class="photo reveal" style="margin:0">
         <img src="assets/v3/photo-equipe.webp" alt="Cyrielle et Romane, cofondatrices de CohaLinkk, assises sur un canapé avec Link, la mascotte koala" width="1400" height="1269" loading="lazy">
         <figcaption><b>Cyrielle et Romane</b><span>Cofondatrices (et Link, notre mascotte)</span></figcaption>
       </figure>
     </div>
-
-    <div class="story section--mist">
-      <h3>Notre histoire, en trois temps</h3>
-      <div class="story-steps">
-      <span class="story-line" aria-hidden="true"></span>
-      <ol>
-        <li class="reveal">
-          <span class="dot"><img src="assets/v3/d-phone.png" alt="" width="56" height="56"></span>
-          <small>Pendant nos études</small>
-          <h4>On vit la coloc</h4>
-          <p>Romane, étudiante en orthophonie, vit en colocation depuis deux ans. Cyrielle découvre la coloc de courte durée pendant son alternance à Paris.</p>
-        </li>
-        <li class="reveal" style="--d:.2s">
-          <span class="dot"><img src="assets/v3/d-docs.png" alt="" width="56" height="56"></span>
-          <small>Le constat</small>
-          <h4>On en voit les limites</h4>
-          <p>Annonces douteuses, dossiers à renvoyer partout, colocs mal assortis : la recherche est un parcours du combattant, pour les locataires comme pour les propriétaires.</p>
-        </li>
-        <li class="reveal" style="--d:.4s">
-          <span class="dot dot--blue"><img src="assets/v3/logo-mark.png" alt="" width="52" height="52"></span>
-          <small>Aujourd'hui</small>
-          <h4>On crée CohaLinkk</h4>
-          <p>Ensemble, on construit l'outil qui règle tout ça : simple, humain et sécurisé.</p>
-        </li>
-      </ol>
-      </div>
-      <div class="backers">
-        <p>Ils nous soutiennent</p>
-        <span class="backer"><img src="assets/v3/p-bpi.png" alt="Bpifrance" width="52" height="52">Lauréates d'une<br>bourse Bpifrance</span>
-        <img src="assets/v3/p-frenchtech.png" alt="La French Tech" width="54" height="52">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== AVIS (en attente d'avis réels : invitation vers les stores) ========== -->
-<section class="section" aria-labelledby="avis-t">
-  <div class="wrap">
-    <div class="avis reveal">
-      <div>
-        <h2 class="h2" id="avis-t">Tu utilises CohaLinkk ? Dis-nous ce que tu en penses.</h2>
-        <p class="lead">Chaque avis nous aide à améliorer l'app et rassure ceux qui hésitent encore. Merci d'avance, on lit tout.</p>
-      </div>
-      <div class="avis-links">
-        <a class="btn btn--navy" href="https://apps.apple.com/fr/app/cohalinkk/id6747823273" target="_blank" rel="noopener">Avis sur l'App Store</a>
-        <a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=fr.cohalinkk.app" target="_blank" rel="noopener">Avis sur Google Play</a>
-      </div>
+    <ol class="tl">
+      <li class="reveal"><small>Pendant nos études</small><h3>On vit la coloc</h3><p>Romane, étudiante en orthophonie, vit en colocation depuis deux ans. Cyrielle découvre la coloc de courte durée pendant son alternance à Paris.</p></li>
+      <li class="reveal" style="--d:.12s"><small>Le constat</small><h3>On en voit les limites</h3><p>Annonces douteuses, dossiers à renvoyer partout, colocs mal assortis : un parcours du combattant, pour les locataires comme pour les propriétaires.</p></li>
+      <li class="reveal" style="--d:.24s"><small>Aujourd'hui</small><h3>On crée CohaLinkk</h3><p>Ensemble, on construit l'outil qui règle tout ça : simple, humain et sécurisé.</p></li>
+    </ol>
+    <div class="backers">
+      <p>Ils nous soutiennent</p>
+      <span class="backer"><img src="assets/v3/p-bpi.png" alt="Bpifrance" width="52" height="52">Lauréates d'une bourse Bpifrance</span>
+      <img src="assets/v3/p-frenchtech.png" alt="La French Tech" width="54" height="52">
     </div>
   </div>
 </section>
@@ -253,25 +226,37 @@
       <p class="lead">Arnaques, dossier, aides, loyer : des réponses courtes et sourcées.</p>
       <a class="btn btn--ghost" href="blog.html">Tous les articles</a>
     </div>
-    <div class="post-rows"><a class="post-row reveal" href="blog.html#arnaques-colocation"><span class="cat">Colocataire</span><div><h3>Arnaques à la colocation : 7 signaux pour ne pas se retrouver sans logement</h3><p>Un loyer trop bas, un virement avant la visite… Les bons réflexes pour ne pas perdre ton argent.</p></div><span class="go" aria-hidden="true">Lire</span></a><a class="post-row reveal" href="blog.html#aides-logement-colocation"><span class="cat">Colocataire</span><div><h3>APL en colocation : qui y a droit et comment la demander</h3><p>Chaque colocataire peut faire sa demande : conditions, calcul et changements de 2026.</p></div><span class="go" aria-hidden="true">Lire</span></a><a class="post-row reveal" href="blog.html#prix-chambre"><span class="cat">Propriétaire</span><div><h3>Quel loyer pour une chambre en colocation ? La méthode pour fixer le bon prix</h3><p>Prix du marché, surface, charges, plafonds : les étapes pour fixer un loyer juste.</p></div><span class="go" aria-hidden="true">Lire</span></a></div>
+    <div class="post-rows">
+      <a class="post-row reveal" href="blog.html#arnaques-colocation"><span class="cat">Colocataire</span><div><h3>Arnaques à la colocation : 7 signaux pour ne pas se retrouver sans logement</h3><p>Un loyer trop bas, un virement avant la visite… Les bons réflexes pour ne pas perdre ton argent.</p></div><span class="go" aria-hidden="true">Lire</span></a>
+      <a class="post-row reveal" href="blog.html#aides-logement-colocation"><span class="cat">Colocataire</span><div><h3>APL en colocation : qui y a droit et comment la demander</h3><p>Chaque colocataire peut faire sa demande : conditions, calcul et changements de 2026.</p></div><span class="go" aria-hidden="true">Lire</span></a>
+      <a class="post-row reveal" href="blog.html#prix-chambre"><span class="cat">Propriétaire</span><div><h3>Quel loyer pour une chambre en colocation ? La méthode pour fixer le bon prix</h3><p>Prix du marché, surface, charges, plafonds : les étapes pour fixer un loyer juste.</p></div><span class="go" aria-hidden="true">Lire</span></a>
+    </div>
   </div>
 </section>
 
 <!-- ========== FAQ ========== -->
-<section class="section" aria-labelledby="faq-t">
+<section class="section faq5" aria-labelledby="faq-t">
   <div class="wrap faq-grid">
     <div class="reveal">
       <h2 class="h2" id="faq-t">Tu te poses des questions ?</h2>
       <p class="lead">Les réponses aux questions qu'on nous pose le plus. Et sinon, l'équipe répond vite.</p>
       <a class="btn btn--navy" href="faq.html">Toutes les questions</a>
     </div>
-    <div class="qa-list reveal" style="--d:.12s">
-      <details class="qa" open><summary>CohaLinkk est-il gratuit ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Le téléchargement, l'inscription, le matching et la messagerie sont gratuits. Pour les propriétaires, la publication d'annonces l'est aussi.</div></details>
-      <details class="qa"><summary>Comment fonctionne le matching ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Un algorithme te propose des colocataires et des logements compatibles avec tes valeurs, ton style de vie et tes passions. Plus ton profil est complet, plus les suggestions sont justes.</div></details>
-      <details class="qa"><summary>Les annonces et les profils sont-ils vérifiés ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui, tous. L'identité de chaque utilisateur est contrôlée à partir des pièces fournies, avec l'aide de services de vérification spécialisés.</div></details>
-      <details class="qa"><summary>Dois-je envoyer mon dossier à chaque candidature ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Non. Tes documents sont réunis dans l'application, et les propriétaires les consultent directement, sans que tu aies à les renvoyer.</div></details>
-      <details class="qa"><summary>Le paiement est-il sécurisé ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Les paiements passent par Stripe, un prestataire de paiement sécurisé. Pour être protégé, ne paie jamais en dehors de l'application.</div></details>
+    <div class="qa-list reveal">
+<details class="qa"><summary>CohaLinkk est-il gratuit ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Le téléchargement, l'inscription, le matching et la messagerie sont gratuits. Pour les propriétaires, la publication d'annonces l'est aussi.</div></details>
+<details class="qa"><summary>Comment fonctionne le matching ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Un algorithme te propose des colocataires et des logements compatibles avec tes valeurs, ton style de vie et tes passions. Plus ton profil est complet, plus les suggestions sont justes.</div></details>
+<details class="qa"><summary>Les annonces et les profils sont-ils vérifiés ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui, tous. L'identité de chaque utilisateur est contrôlée à partir des pièces fournies, avec l'aide de services de vérification spécialisés.</div></details>
+<details class="qa"><summary>Dois-je envoyer mon dossier à chaque candidature ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Non. Tes documents sont réunis dans l'application, et les propriétaires les consultent directement, sans que tu aies à les renvoyer.</div></details>
+<details class="qa"><summary>Le paiement est-il sécurisé ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Les paiements passent par Stripe, un prestataire de paiement sécurisé. Pour être protégé, ne paie jamais en dehors de l'application.</div></details>
     </div>
+  </div>
+</section>
+
+<!-- ========== AVIS ========== -->
+<section class="avis5" aria-labelledby="avis-t">
+  <div class="wrap">
+    <p id="avis-t">Tu utilises CohaLinkk ? Dis-nous ce que tu en penses, on lit tout.</p>
+    <span><a href="https://apps.apple.com/fr/app/cohalinkk/id6747823273" target="_blank" rel="noopener">Avis sur l'App Store</a><a href="https://play.google.com/store/apps/details?id=fr.cohalinkk.app" target="_blank" rel="noopener">Avis sur Google Play</a></span>
   </div>
 </section>
 
@@ -328,5 +313,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script src="js/consent.js" defer></script>
 <script src="js/site.js" defer></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>
