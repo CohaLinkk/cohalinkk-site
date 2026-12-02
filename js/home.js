@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var steps = Array.prototype.slice.call(document.querySelectorAll('.steps5-list li'));
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.sp-img'));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('.scene'));
   function setStep(i) {
     steps.forEach(function (li, k) { li.classList.toggle('is-active', k === i); });
     imgs.forEach(function (im, k) { im.classList.toggle('is-active', k === i); });
