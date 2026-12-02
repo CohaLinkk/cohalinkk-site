@@ -258,3 +258,20 @@ p{color:var(--muted)}
 .steps5-list li.is-active{opacity:1}
 .steps5-list li:not(.is-active) .n{border-color:var(--muted-2);color:var(--muted-2)}
 @media(min-width:1021px){.steps5-list li:last-child{min-height:62vh}}
+
+/* ===== Première section : accroche, lien propriétaires, chiffres ===== */
+.hero .kick5{margin:18px 0 8px;font:400 clamp(21px,2vw,26px)/1.2 var(--display);letter-spacing:.012em;color:var(--blue)}
+.hero .hero-copy .lead{margin:0 0 28px;max-width:46ch;font-size:17.5px}
+.hero .stores{gap:12px}
+.hero .store{min-height:54px}
+.owner-link{margin:18px 0 0;font-size:15.5px}
+.owner-link a{color:var(--navy);text-decoration:none}
+.owner-link span{color:var(--blue);font-weight:500;text-decoration:underline;text-decoration-color:#C6F36D;text-decoration-thickness:3px;text-underline-offset:4px;transition:text-decoration-color .2s}
+.owner-link i{display:inline-block;font-style:normal;color:var(--blue);transition:transform .25s}
+.owner-link a:hover span{text-decoration-color:var(--blue)}
+.owner-link a:hover i{transform:translateX(4px)}
+.owner-link a:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+.hero .proof5{margin-top:30px;padding-top:22px;border-top:1px solid var(--rule);max-width:460px;gap:40px}
+.hero .pstat .pnum{font-size:clamp(38px,4.2vw,54px)}
+.hero .pstat .plbl{font-size:15px;margin-top:6px}
+@media(max-width:640px){.hero .proof5{gap:28px;margin-top:26px}.hero .store{min-height:52px}}
