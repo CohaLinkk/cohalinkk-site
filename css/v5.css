@@ -275,3 +275,10 @@ p{color:var(--muted)}
 .hero .pstat .pnum{font-size:clamp(38px,4.2vw,54px)}
 .hero .pstat .plbl{font-size:15px;margin-top:6px}
 @media(max-width:640px){.hero .proof5{gap:28px;margin-top:26px}.hero .store{min-height:52px}}
+
+/* Défilement plus lent dans « Tout ce qui rend CohaLinkk différent » : chaque étape garde l'écran plus longtemps */
+@media(min-width:1021px){
+  .steps5-list li{min-height:78vh}
+  .steps5-list li:last-child{min-height:95vh}
+}
+@media(max-width:1020px){.steps5-list li{min-height:62vh}.steps5-list li:last-child{min-height:80vh}}
