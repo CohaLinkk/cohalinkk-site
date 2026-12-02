@@ -105,13 +105,6 @@
 .ov h4{margin:6px 0 0;font:400 22px/1.15 var(--display)}
 .ov p{color:var(--muted)}
 
-@media(max-width:1020px){
-  .sticky-phone{display:flex;top:60px;height:340px;max-height:none;z-index:3;background:linear-gradient(#fff 82%,rgba(255,255,255,0));margin-bottom:8px}
-  .sticky-phone::before{display:none}
-  .sp-frame{transform:scale(.56);transform-origin:center;flex:none;width:290px}
-  .steps5-list li{min-height:34vh;opacity:.35}
-  .steps5-list li.is-active{opacity:1}
-}
 @media(prefers-reduced-motion:reduce){
   .scene .ani,.scene .pin,.scene .ring,.scene .tick{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
   .scene .zoomer,.scene .cursor,.scene .ripple,.scene .ov{display:none}
@@ -124,3 +117,6 @@
 .mini{font-size:10px;padding:3px 7px}
 .sent .row{gap:8px;padding:8px 10px}
 .sticky-phone{overflow:hidden}
+.sent .row{overflow:hidden}
+.sent .row>div{flex:1;min-width:0}
+.sent .mini{flex:none;margin-left:0}

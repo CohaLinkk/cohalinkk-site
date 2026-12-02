@@ -282,3 +282,47 @@ p{color:var(--muted)}
   .steps5-list li:last-child{min-height:95vh}
 }
 @media(max-width:1020px){.steps5-list li{min-height:62vh}.steps5-list li:last-child{min-height:80vh}}
+
+/* ===== Section étapes « épinglée » : le téléphone et les textes restent bloqués, le défilement fait avancer les étapes ===== */
+.steps5{padding:0;height:330vh;position:relative}
+.steps5>.wrap.steps5-grid{position:sticky;top:78px;height:calc(100vh - 78px);align-items:center;min-height:560px}
+.sticky-phone{position:relative;top:auto;height:auto;max-height:none;margin:0;min-height:0}
+.steps5-copy .lead{margin:12px 0 0}
+.steps5-list{margin:22px 0 22px}
+.steps5-list li,.steps5-list li:last-child{min-height:0;padding:16px 0;opacity:.55;align-items:flex-start}
+.steps5-list li.is-active{opacity:1}
+.steps5-list h3{font-size:21px;margin:0}
+.steps5-list p{max-height:0;overflow:hidden;opacity:0;margin:0;transition:max-height .55s ease,opacity .4s ease,margin .4s ease;font-size:16px;line-height:1.55}
+.steps5-list li.is-active p{max-height:240px;opacity:1;margin-top:8px}
+@media(min-width:1021px){.steps5-list li,.steps5-list li:last-child{min-height:0}}
+@media(max-width:1020px){
+  .steps5{height:300vh}
+  .steps5>.wrap.steps5-grid{top:60px;height:calc(100vh - 60px);min-height:0;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;align-content:start;gap:0}
+  .sticky-phone{display:flex!important;height:300px;position:relative;top:auto;overflow:hidden;background:none;margin:0;z-index:auto}
+  .sp-frame{transform:scale(.48);flex:none}
+  .steps5-copy .lead,.steps5-cta{display:none}
+  .steps5-copy .h2{font-size:22px}
+  .steps5-list{margin:12px 0 0}
+  .steps5-list li,.steps5-list li:last-child{min-height:0;padding:12px 0}
+  .steps5-list h3{font-size:18px}
+  .steps5-list p{font-size:15px}
+}
+/* pastille « Dossier joint » : reste dans la carte */
+.sent .row{overflow:hidden;gap:8px;padding:8px 10px}
+.sent .row .ic{flex:0 0 28px;height:28px}
+.sent .row>div{flex:1;min-width:0}
+.sent .row b{font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.sent .mini{flex:none;margin-left:0;font-size:10px;padding:3px 7px}
+@media(max-width:1020px){
+  .steps5>.wrap.steps5-grid{padding-top:0;align-content:start}
+  .sticky-phone{align-self:start;height:236px;margin:0}
+  .sp-frame{transform:scale(.39)}
+  .steps5-copy .h2{display:none}
+  .steps5-list{margin:6px 0 0}
+  .steps5-list li,.steps5-list li:last-child{padding:11px 0}
+  .steps5-list h3{font-size:17px}
+  .steps5-list p{font-size:14px;line-height:1.5}
+  .steps5-list li.is-active p{max-height:260px;margin-top:6px}
+  .steps5-list .n{flex-basis:30px;height:30px;font-size:14px}
+}
+@media(max-width:1020px){.steps5>.wrap.steps5-grid{top:72px;height:calc(100vh - 72px)}.sticky-phone{margin-top:6px}}
