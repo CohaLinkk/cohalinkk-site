@@ -445,3 +445,10 @@ a.pcard .pcap em{border-bottom:1.5px solid rgba(198,243,109,.9)}
 /* Photo des fondatrices : affichée en entier, sans recadrage */
 .m-intro .photo img,.mission .m-intro .photo img{height:auto!important;aspect-ratio:1400/1269;object-fit:cover;object-position:50% 50%;width:100%;border-radius:18px}
 @media(min-width:1021px){.m-intro .photo{max-width:430px}}
+
+/* Citations allégées : prénom seul, sans photo ni intitulé */
+.q>div::after{display:none}
+.q>div{border-radius:20px;padding:20px 22px 16px}
+.q cite{display:block;margin-top:10px;font:400 17px/1.2 var(--display);color:var(--blue);font-style:normal}
+.q cite::after{content:none}
+.q cite::before{content:"— ";color:var(--muted-2)}
