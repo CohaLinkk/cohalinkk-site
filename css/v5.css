@@ -442,3 +442,6 @@ a.pcard:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(30,64,175,.1)
 .pcap em{font-style:italic;color:var(--navy)}
 a.pcard .pcap em{border-bottom:1.5px solid rgba(198,243,109,.9)}
 @media(max-width:560px){.partners-grid{grid-template-columns:1fr}.pcard{min-height:0}}
+/* Photo des fondatrices : affichée en entier, sans recadrage */
+.m-intro .photo img,.mission .m-intro .photo img{height:auto!important;aspect-ratio:1400/1269;object-fit:cover;object-position:50% 50%;width:100%;border-radius:18px}
+@media(min-width:1021px){.m-intro .photo{max-width:430px}}
