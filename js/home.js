@@ -9,7 +9,7 @@
   }
   if (steps.length) {
     var sec = document.getElementById('etapes'), cur = -1, ticking = false;
-    var cut = [0.3, 0.64];                      // part du défilement réservée à chaque étape
+    var cut = [0.36, 0.8];                      // part du défilement réservée à chaque étape
     var update = function () {
       ticking = false;
       var top = window.innerWidth > 1020 ? 78 : 72;
@@ -93,8 +93,8 @@
   function upd() {
     var r = geo.getBoundingClientRect(), vh = window.innerHeight;
     var span = r.height - vh;
-    var p = reduce ? 1 : Math.max(0, Math.min(1, (-r.top + vh * .05) / (span * .5)));
-    var shown = Math.min(N, Math.floor(p * (N + 0.999) ));
+    var p = reduce ? 1 : Math.max(0, Math.min(1, (-r.top + vh * .1) / (span * .6)));
+    var shown = reduce ? N : Math.min(N, 1 + Math.floor(p * (N + .4)));
     items.forEach(function (el) {
       var i = el.getAttribute('data-i');
       if (i !== null) el.classList.toggle('on', +i < shown);
