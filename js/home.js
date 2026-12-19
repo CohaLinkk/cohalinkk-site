@@ -119,3 +119,28 @@
   addEventListener('resize', upd);
   upd();
 })();
+
+/* Sommaire : lien actif selon la section visible + fermeture du menu mobile au clic */
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.nav--toc a[href^="#"]'));
+  if (!links.length) return;
+  var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.innerHeight * .35, cur = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= y) cur = i; });
+    links.forEach(function (a, i) {
+      var on = i === cur;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var t = false;
+  addEventListener('scroll', function () { if (!t) { t = true; requestAnimationFrame(function () { t = false; spy(); }); } }, { passive: true });
+  spy();
+  document.querySelectorAll('.mnav--toc a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var m = document.getElementById('mnav'), b = document.querySelector('.burger');
+      if (m) m.hidden = true; if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();

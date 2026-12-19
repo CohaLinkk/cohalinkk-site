@@ -34,22 +34,29 @@
   <div class="wrap" style="position:relative">
     <div class="top-bar">
       <a class="logo" href="index.html" aria-label="CohaLinkk – accueil"><img src="assets/v3/logo.svg" alt="" width="160" height="34"></a>
-      <nav class="nav" aria-label="Navigation principale">
-        <a href="colocataire.html">Colocataires</a>
-        <a href="proprietaire.html">Propriétaires</a>
-        <a href="a-propos.html">À propos</a>
-        <a href="blog.html">Blog</a>
+      <nav class="nav nav--toc" aria-label="Sommaire de la page">
+        <a href="#differences">Notre différence</a>
+        <a href="#villes">Nos villes</a>
+        <a href="#mission">Notre histoire</a>
+        <a href="#partenaires">Partenaires</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
-    <nav class="mnav" id="mnav" aria-label="Menu mobile" hidden>
-      <a href="colocataire.html">Colocataires</a>
-      <a href="proprietaire.html">Propriétaires</a>
-      <a href="a-propos.html">À propos</a>
-        <a href="blog.html">Blog</a>
+    <nav class="mnav mnav--toc" id="mnav" aria-label="Menu mobile" hidden>
+      <a href="#differences">Notre différence</a>
+      <a href="#villes">Nos villes</a>
+      <a href="#mission">Notre histoire</a>
+      <a href="#partenaires">Partenaires</a>
+      <a href="#faq">FAQ</a>
+      <span class="mnav-sep" aria-hidden="true"></span>
+      <a class="mnav-page" href="colocataire.html">Colocataires</a>
+      <a class="mnav-page" href="proprietaire.html">Propriétaires</a>
+      <a class="mnav-page" href="a-propos.html">À propos</a>
+      <a class="mnav-page" href="blog.html">Blog</a>
       <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
     </nav>
   </div>
@@ -127,7 +134,7 @@
 </section>
 
 <!-- ========== COMMENT ÇA MARCHE ========== -->
-<div class="steps-intro"><div class="wrap">
+<div class="steps-intro" id="differences"><div class="wrap">
   <h2 class="h2" id="et-t">Tout ce qui rend <span class="hl">CohaLinkk différent</span></h2>
   <p class="lead">De votre inscription à l'entrée dans votre logement, tout est géré par CohaLinkk.</p>
 </div></div>
@@ -269,7 +276,7 @@
         </li>
       </ol>
     </div>
-    <div class="partners">
+    <div class="partners" id="partenaires">
       <h2 class="h2 partners-h">Nos <span class="hl">partenaires.</span></h2>
       <div class="partners-grid">
         <a class="pcard" href="https://welcome.univ-perp.fr/chercher-un-logement" target="_blank" rel="noopener" aria-label="Université de Perpignan, rubrique « se loger en colocation » (nouvel onglet)"><img src="assets/v3/p-upvd.png" alt="Université de Perpignan Via Domitia" height="52"><span class="pcap">Nous figurons dans leur rubrique <em>se loger en colocation</em></span></a>
@@ -296,7 +303,7 @@
 </section>
 
 <!-- ========== FAQ ========== -->
-<section class="section faq5" aria-labelledby="faq-t">
+<section class="section faq5" id="faq" aria-labelledby="faq-t">
   <div class="wrap faq-grid">
     <div class="reveal">
       <h2 class="h2" id="faq-t">Une question ?</h2>
