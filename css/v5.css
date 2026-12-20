@@ -498,3 +498,12 @@ html{scroll-behavior:smooth}
 
 .steps5--5{height:480vh}
 @media(max-width:1020px){.steps5--5{height:440vh}}
+
+/* Cofondatrices (photo seule, légende dessous) */
+.cofond{text-align:center}
+.cofond .photo{position:relative}
+.cofond .photo::before,.cofond .photo::after{display:none!important}
+.cofond .photo img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;object-position:50% 35%;border-radius:18px}
+.cofond .photo figcaption{position:static!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:12px 2px 0!important;margin:0!important;display:block!important;text-align:center}
+.cofond .photo figcaption b{display:inline;font:400 18px var(--display);color:var(--navy)}
+.cofond .photo figcaption span{display:inline;margin-left:8px;font-size:14px;color:var(--muted)}
