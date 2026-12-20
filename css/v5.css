@@ -495,3 +495,6 @@ html{scroll-behavior:smooth}
 .nav--toc>a,.dd-b{padding:10px 12px;font-size:12.5px}
 @media(max-width:1240px){.nav--toc>a,.dd-b{padding:10px 9px;font-size:12px}}
 .dd-m{min-width:290px}
+
+.steps5--5{height:480vh}
+@media(max-width:1020px){.steps5--5{height:440vh}}

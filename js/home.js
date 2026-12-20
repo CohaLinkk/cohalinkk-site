@@ -16,7 +16,7 @@
       var r = sec.getBoundingClientRect();
       var total = r.height - (window.innerHeight - top);
       var pr = Math.max(0, Math.min(1, (top - r.top) / total));
-      var idx = pr < cut[0] ? 0 : (pr < cut[1] ? 1 : 2);
+      var idx = steps.length === 3 ? (pr < cut[0] ? 0 : (pr < cut[1] ? 1 : 2)) : Math.min(steps.length - 1, Math.floor(pr * steps.length));
       if (idx !== cur) { cur = idx; setStep(idx); }
     };
     var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
@@ -27,7 +27,7 @@
         var i = +li.getAttribute('data-i'), top = window.innerWidth > 1020 ? 78 : 72;
         var total = sec.offsetHeight - (window.innerHeight - top);
         var start = sec.getBoundingClientRect().top + window.pageYOffset - top;
-        var f = [0.08, 0.47, 0.85][i];
+        var f = steps.length === 3 ? [0.08, 0.47, 0.85][i] : (i + 0.5) / steps.length;
         window.scrollTo({ top: start + total * f, behavior: 'smooth' });
       });
     });
