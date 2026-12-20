@@ -488,3 +488,10 @@ html{scroll-behavior:smooth}
 .nav--toc{gap:0}
 .nav--toc>a,.dd-b{padding:10px 9px;font-size:12px}
 @media(max-width:1240px){.nav--toc>a,.dd-b{padding:10px 6px;font-size:11.5px;letter-spacing:.04em}.dd-sep{margin:0 4px}}
+
+.dd-line{display:block;height:1px;background:var(--rule);margin:8px 6px}
+.nav--toc .dd-m a.dd-s{padding:8px 14px;font-size:15px;font-weight:500;color:var(--muted)}
+.nav--toc .dd-m a.dd-s:hover{color:var(--navy)}
+.nav--toc>a,.dd-b{padding:10px 12px;font-size:12.5px}
+@media(max-width:1240px){.nav--toc>a,.dd-b{padding:10px 9px;font-size:12px}}
+.dd-m{min-width:290px}
