@@ -568,3 +568,51 @@ html{scroll-behavior:smooth}
 .s2js .s2-ambition.is-in{opacity:1;transform:none}
 @media(max-width:1020px){.story2{margin-top:64px;gap:72px}.s2-q--r{margin-left:0}.s2-q{gap:12px}.s2-q img{flex-basis:44px;width:44px;height:44px}.s2-q>div{padding:16px 18px}}
 @media(prefers-reduced-motion:reduce){.s2js *{transition:none!important}}
+.s2-h{font-size:clamp(36px,4.6vw,56px);line-height:1.04;margin:0 0 10px;letter-spacing:.002em}
+.s2-sub{margin:0 0 32px;font:400 clamp(20px,2.2vw,26px)/1.3 var(--display);color:var(--muted-2)}
+.s2js .s2-block>.s2-sub{opacity:0;transform:translateY(12px);transition:opacity .7s ease .18s,transform .7s ease .18s}
+.s2js .s2-block.is-in>.s2-sub{opacity:1;transform:none}
+.s2js .s2-ambition{opacity:1;transform:none;transition:none}
+.s2js .s2-block>.s2-ambition{opacity:0;transform:translateY(14px);transition:opacity .8s ease .3s,transform .8s ease .3s}
+.s2js .s2-block.is-in>.s2-ambition{opacity:1;transform:none}
+.s2-ambition{margin:0;font-size:clamp(24px,2.8vw,34px)}
+.story2{gap:120px}
+
+/* Conversation en téléphone */
+.story2{width:min(1040px,92vw);margin-left:calc(50% - min(520px,46vw))}
+.s2-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;align-items:start}
+.s2-side{padding-top:8px}
+.s2-phone{width:300px;border-radius:44px;background:var(--navy);padding:9px;box-shadow:0 30px 60px rgba(11,22,64,.16)}
+.s2-ph-in{position:relative;height:560px;border-radius:36px;background:#fff;overflow:hidden;padding:0 14px}
+.s2-ph-in::before{content:"";position:absolute;left:50%;top:9px;width:84px;height:22px;border-radius:12px;background:var(--navy);transform:translateX(-50%)}
+.s2-ph-head{display:flex;align-items:center;gap:0;margin:0 -14px;padding:44px 16px 12px;border-bottom:1px solid var(--rule);background:var(--paper)}
+.s2-av{width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #fff;background:#fff}
+.s2-av+.s2-av{margin-left:-10px}
+.s2-av img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.s2-ph-head div{margin-left:10px;line-height:1.2}
+.s2-ph-head b{display:block;font-size:14px;color:var(--navy)}
+.s2-ph-head small{font-size:12px;color:var(--muted-2)}
+.s2-msgs{padding-top:16px;display:grid;gap:14px}
+.s2-m{position:relative}
+.s2-b{max-width:92%;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--paper);border:1px solid var(--rule);font-size:13.5px;line-height:1.5;color:var(--navy)}
+.s2-b small{display:block;margin-bottom:3px;font-size:12px;color:var(--muted-2)}
+.s2-me .s2-b{margin-left:auto;border-radius:18px 18px 6px 18px;background:var(--navy);border-color:var(--navy);color:#fff}
+.s2-me .s2-b small{color:rgba(255,255,255,.65)}
+.s2-typ{position:absolute;left:0;top:0;display:inline-flex;gap:4px;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--paper);border:1px solid var(--rule);opacity:0;pointer-events:none}
+.s2-me .s2-typ{left:auto;right:0;border-radius:18px 18px 6px 18px}
+.s2-typ u{width:6px;height:6px;border-radius:50%;background:var(--muted-2);display:block}
+.s2js .s2-b{opacity:0;transform:translateY(10px) scale(.96);transform-origin:left bottom}
+.s2js .s2-me .s2-b{transform-origin:right bottom}
+@keyframes s2b{to{opacity:1;transform:none}}
+@keyframes s2t{0%{opacity:0}12%,88%{opacity:1}100%{opacity:0}}
+@keyframes s2d{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+.s2js .s2-phone.is-in .s2-m1 .s2-typ{animation:s2t 1.3s ease .4s both}
+.s2js .s2-phone.is-in .s2-m1 .s2-b{animation:s2b .5s ease 1.7s forwards}
+.s2js .s2-phone.is-in .s2-m2 .s2-typ{animation:s2t 1.3s ease 6s both}
+.s2js .s2-phone.is-in .s2-m2 .s2-b{animation:s2b .5s ease 7.3s forwards}
+.s2js .s2-phone.is-in .s2-typ u{animation:s2d .9s ease-in-out infinite}
+.s2js .s2-typ u:nth-child(2){animation-delay:.15s!important}.s2js .s2-typ u:nth-child(3){animation-delay:.3s!important}
+@media(max-width:1020px){.story2{width:auto;margin-left:0}.s2-grid{grid-template-columns:1fr;gap:36px}.s2-phone{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.s2js .s2-b{opacity:1;transform:none}}
+.s2-ph-in{height:680px}
+.s2-b{max-width:94%}
