@@ -526,3 +526,45 @@ html{scroll-behavior:smooth}
 .mission .m-steps .q{margin:18px 0 0}
 .mission .partners{margin-top:96px;padding-top:0;border-top:0}
 @media(max-width:1020px){.mission{padding-top:64px}.mission .m-steps{margin-top:52px}.mission .m-steps li{padding-bottom:48px}.mission .partners{margin-top:72px}}
+
+/* ===== Notre histoire : constat + création (sobre, animé au scroll) ===== */
+.mission .m-intro mark,.mission .m-intro .ft{background:none;color:var(--navy);font-weight:500}
+.mission .m-intro strong{color:var(--navy);font-weight:500}
+.story2{margin-top:96px;display:grid;gap:104px;text-align:left}
+.s2-k{margin:0 0 10px;font-size:14px;color:var(--muted-2);font-weight:500}
+.s2-h{margin:0 0 28px;font:400 clamp(28px,3.2vw,38px)/1.12 var(--display);color:var(--navy)}
+.s2-p{margin:0 0 20px;font-size:17px;line-height:1.6;color:var(--muted);max-width:none}
+.s2-q{display:flex;gap:18px;align-items:flex-start;margin:0 0 30px;max-width:640px}
+.s2-q--r{margin-left:auto;flex-direction:row-reverse;text-align:left}
+.s2-q img{flex:0 0 56px;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.s2-q>div{background:var(--paper);border:1px solid var(--rule);border-radius:20px;padding:20px 24px}
+.s2-q blockquote{margin:0}
+.s2-q p{margin:0 0 12px;font-size:17px;line-height:1.6;color:var(--navy);font-style:normal}
+.s2-q figcaption{font-size:14px;color:var(--muted-2)}
+.s2-chips{list-style:none;margin:0 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.s2-chips li{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;background:#fff;border:1px solid var(--rule);border-radius:999px;font-size:16px;line-height:1.35;color:var(--navy)}
+.s2-chips i{flex:0 0 22px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--muted-2)}
+.s2-chips i svg{width:12px;height:12px}
+.s2-chips--ok i{background:var(--lime);color:var(--navy)}
+.s2-ambition{margin:36px 0 0;font:400 clamp(22px,2.4vw,28px)/1.35 var(--display);color:var(--navy)}
+/* animations : seulement si JS actif, sinon tout reste visible */
+.s2js .s2-block>.s2-k,.s2js .s2-block>.s2-h,.s2js .s2-block>.s2-p{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
+.s2js .s2-block.is-in>.s2-k,.s2js .s2-block.is-in>.s2-h,.s2js .s2-block.is-in>.s2-p{opacity:1;transform:none}
+.s2js .s2-block.is-in>.s2-h{transition-delay:.1s}
+.s2js .s2-q>img{opacity:0;transform:scale(.7);transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.s2js .s2-q>div{opacity:0;transform:translateX(-18px);transition:opacity .6s ease .15s,transform .6s ease .15s}
+.s2js .s2-q--r>div{transform:translateX(18px)}
+.s2js .s2-q.is-in>img{opacity:1;transform:none}
+.s2js .s2-q.is-in>div{opacity:1;transform:none}
+.s2js .s2-q p span{opacity:.18;transition:opacity .5s ease;transition-delay:calc(.35s + var(--i)*28ms)}
+.s2js .s2-q.is-in p span{opacity:1}
+.s2js .s2-chips li{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.s2js .s2-chips.is-in li{opacity:1;transform:none}
+.s2js .s2-chips li:nth-child(2){transition-delay:.18s}.s2js .s2-chips li:nth-child(3){transition-delay:.36s}.s2js .s2-chips li:nth-child(4){transition-delay:.54s}
+.s2js .s2-chips i svg path{stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .6s ease .3s}
+.s2js .s2-chips.is-in i svg path{stroke-dashoffset:0}
+.s2js .s2-chips li:nth-child(2) i svg path{transition-delay:.48s}.s2js .s2-chips li:nth-child(3) i svg path{transition-delay:.66s}.s2js .s2-chips li:nth-child(4) i svg path{transition-delay:.84s}
+.s2js .s2-ambition{opacity:0;transform:translateY(14px);transition:opacity .8s ease .2s,transform .8s ease .2s}
+.s2js .s2-ambition.is-in{opacity:1;transform:none}
+@media(max-width:1020px){.story2{margin-top:64px;gap:72px}.s2-q--r{margin-left:0}.s2-q{gap:12px}.s2-q img{flex-basis:44px;width:44px;height:44px}.s2-q>div{padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){.s2js *{transition:none!important}}
