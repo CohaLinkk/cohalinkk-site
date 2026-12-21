@@ -507,3 +507,22 @@ html{scroll-behavior:smooth}
 .cofond .photo figcaption{position:static!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:12px 2px 0!important;margin:0!important;display:block!important;text-align:center}
 .cofond .photo figcaption b{display:inline;font:400 18px var(--display);color:var(--navy)}
 .cofond .photo figcaption span{display:inline;margin-left:8px;font-size:14px;color:var(--muted)}
+
+/* ===== Notre histoire : une seule colonne aérée ===== */
+.mission{padding-top:88px}
+.mission .mission-grid{display:block;max-width:760px;margin:0 auto}
+.mission .m-intro{position:static;text-align:center}
+.mission .m-intro .h2{margin:0 auto 26px;max-width:18ch}
+.mission .m-intro .m-lead{max-width:600px;margin:0 auto 40px}
+.mission .m-intro .photo{max-width:none;margin:0 auto!important}
+.mission .m-intro .photo img{height:auto!important;aspect-ratio:3/2;object-position:50% 36%;border-radius:18px}
+.mission .m-intro .photo figcaption{margin-top:14px;text-align:center}
+.mission .m-steps{margin:72px 0 0;padding-left:34px}
+.mission .m-steps li{padding-bottom:64px}
+.mission .m-steps li:last-child{padding-bottom:0}
+.mission .m-steps li::before{left:-34px}
+.mission .m-steps h3{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.mission .m-steps li>p{max-width:none}
+.mission .m-steps .q{margin:18px 0 0}
+.mission .partners{margin-top:96px;padding-top:0;border-top:0}
+@media(max-width:1020px){.mission{padding-top:64px}.mission .m-steps{margin-top:52px}.mission .m-steps li{padding-bottom:48px}.mission .partners{margin-top:72px}}
