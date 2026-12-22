@@ -176,7 +176,7 @@
 .av-s{grid-area:1/1;margin:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:40px;text-align:center;opacity:0;visibility:hidden;transform:translateX(36px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
 .av-s.is-out{transform:translateX(-36px)}
 .av-s.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .12s,transform .6s cubic-bezier(.2,.8,.2,1) .08s}
-.av-s blockquote,.av-s .av-t{margin:auto 0;font-size:clamp(20px,2vw,26px);line-height:1.5;color:#fff;text-wrap:balance}
+.av-s blockquote{margin:auto 0;font-size:clamp(20px,2vw,26px);line-height:1.5;color:#fff;text-wrap:balance}
 .av-s blockquote::before,.av-s blockquote::after{font:400 1.7em/0 var(--display);color:var(--lime);vertical-align:-.28em}
 .av-s blockquote::before{content:"“";margin-right:.12em}
 .av-s blockquote::after{content:"”";margin-left:.08em}
@@ -184,8 +184,6 @@
 .av-s figcaption b{display:block;font:400 23px/1.25 var(--display);letter-spacing:.012em;color:#fff}
 .av-s figcaption small{display:block;font-size:15.5px;color:#C5D0F0}
 .av-p{flex:none;width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--blue);color:#fff;display:grid;place-items:center;font:400 30px/1 var(--display)}
-.av-t strong{font-weight:500;color:var(--lime)}
-.avc-n{margin:10px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
 .avc-d{display:flex;justify-content:center;gap:4px;margin-top:22px}
 .avc-d button{appearance:none;border:0;background:none;width:32px;height:32px;padding:0;display:grid;place-items:center;cursor:pointer}
 .avc-d button::before{content:"";width:8px;height:8px;border-radius:2px;background:#B9C4E4;transition:background .25s,transform .25s}
