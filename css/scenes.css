@@ -111,6 +111,7 @@
   .scene .pin em{display:none}
 }
 .row b{white-space:nowrap}
+.steps5--5 .scene[data-i="2"] .row b{white-space:normal;line-height:1.25}
 .ban{top:330px}.sent{top:392px}
 .zoomer{transform-origin:50% 90%}
 @keyframes zoom{0%{transform:scale(1)}28%,72%{transform:scale(1.32)}100%{transform:scale(1)}}
@@ -138,7 +139,9 @@
 .hero-coloc .qc-pans p{grid-area:1/1;margin:0;font-size:18px;line-height:1.55;color:var(--muted);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
 .hero-coloc .qc-pans p.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .15s,transform .4s .15s}
 .qc-pans strong{color:var(--navy);font-weight:500}
-.hero-coloc .qc-proof{margin:20px 0 0;font-size:15.5px;color:var(--muted);max-width:480px;text-wrap:balance}
+.hero-coloc .qc-proof{margin:20px 0 0;font-size:15px;color:var(--muted);max-width:none;text-wrap:pretty}
+.hero-coloc .qc-proof b{font:400 28px/1 var(--display);letter-spacing:.01em;color:var(--blue);white-space:nowrap}
+@media(min-width:1200px){.hero-coloc .qc-proof{white-space:nowrap}}
 @media(min-width:1021px){.hero-coloc .phone-wrap{margin-left:calc(-145px + clamp(0px,(100vw - 1160px)*.22,170px))}}
 @media(max-width:1020px){
   .hero.hero-coloc{background:#fff;padding-bottom:0}
