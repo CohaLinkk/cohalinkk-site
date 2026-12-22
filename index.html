@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="css/v4.css">
 <link rel="stylesheet" href="css/v5.css">
 <link rel="stylesheet" href="css/scenes.css">
-<style>#hero .hero-copy h1{text-transform:uppercase;font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:.005em}.steps5-cta{gap:10px}.steps5-cta .btn{min-height:40px;padding:8px 16px;font-size:14px;font-weight:500}.steps5-cta .btn--blue{font-weight:700}.steps5-list li.is-active p{max-height:420px}.q>div::before{font-size:32px;top:2px;left:14px}.q cite::before,.q cite::after{content:none!important}.q cite{font-weight:400!important}#constat .mk-claim{margin:0 0 22px;font-family:var(--display);font-weight:400;font-size:clamp(36px,4.8vw,60px);line-height:1.04;letter-spacing:.005em;text-transform:uppercase;color:var(--navy);text-wrap:balance}#constat .mk-claim span{display:block}.orbits i,.orbits b{display:none!important}.orbits::before{content:"";position:absolute;left:50%;top:50%;width:min(460px,92%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--chalk)}</style>
+<style>#hero .hero-copy h1{text-transform:uppercase;font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:.005em}.steps5-cta{gap:10px}.steps5-cta .btn{min-height:40px;padding:8px 16px;font-size:14px;font-weight:500}.steps5-cta .btn--blue{font-weight:700}.steps5-list li.is-active p{max-height:420px}.q>div::before{font-size:32px;top:2px;left:14px}.q cite::before,.q cite::after{content:none!important}.q cite{font-weight:400!important}#constat .mk-claim{margin:0 0 22px;font-family:var(--display);font-weight:400;font-size:clamp(36px,4.8vw,60px);line-height:1.04;letter-spacing:.005em;text-transform:uppercase;color:var(--navy);text-wrap:balance}#constat .mk-claim span{display:block}.mk-bref .bw{display:inline-block;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*75ms + .3s)}.mk-bref.is-lu .bw{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.mk-bref .bw{opacity:1;transform:none;transition:none}}.orbits i,.orbits b{display:none!important}.orbits::before{content:"";position:absolute;left:50%;top:50%;width:min(460px,92%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--chalk)}</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"CohaLinkk","operatingSystem":"iOS, Android","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"installUrl":["https://apps.apple.com/fr/app/cohalinkk/id6747823273","https://play.google.com/store/apps/details?id=fr.cohalinkk.app"],"publisher":{"@type":"Organization","name":"CohaLinkk","url":"https://cohalinkk.fr"}}
 </script>
@@ -303,7 +303,8 @@
           <div class="mk-grid">
           <div class="mk-copy">
             <p class="mk-claim"><span>Trouvez. </span><span>Échangez. </span><span>Réservez. </span><span>Une seule appli suffit.</span></p>
-            <p class="s2-p">Cette application facilite la rencontre entre propriétaires et futurs colocataires, centralise les dossiers et simplifie les échanges et les réservations.</p>
+            <p class="s2-p">CohaLinkk facilite la rencontre entre propriétaires et futurs colocataires, centralise les dossiers et simplifie les échanges et les réservations.</p>
+            <p class="s2-p mk-bref" style="margin-top:14px;color:var(--navy);font-weight:500">En bref, faites confiance à CohaLinkk pour trouver le bon logement, les bonnes personnes, et emménager l'esprit léger.</p>
           </div>
           <div class="mk" role="img" aria-label="Deux bulles de conversation se rejoignent, Link la mascotte koala se dessine, puis l'application CohaLinkk apparaît dans un téléphone">
             <div class="mk-in" aria-hidden="true">
@@ -472,6 +473,12 @@ var p=(top-r.top+lead)/(Math.max(1,r.height-h)+lead)/.88;
 goal=Math.max(goal,Math.min(1,p));
 if(goal>pos&&!run){run=true;requestAnimationFrame(step)}}
 addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);addEventListener('load',pin);pin()})();
+/* « En bref… » : la phrase arrive mot après mot, une seule fois */
+(function(){var p=document.querySelector('#constat .mk-bref');
+if(!p||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var w=p.textContent.trim().split(/\s+/);p.textContent='';
+w.forEach(function(t,i){var s=document.createElement('span');s.className='bw';s.style.setProperty('--i',i);s.textContent=t;if(i)p.appendChild(document.createTextNode(' '));p.appendChild(s)});
+new IntersectionObserver(function(a,o){a.forEach(function(x){if(x.isIntersecting){p.classList.add('is-lu');o.disconnect()}})},{threshold:.5,rootMargin:'0px 0px -8% 0px'}).observe(p)})();
 </script>
 </body>
 </html>
