@@ -253,9 +253,9 @@
   }, { threshold: .4 }).observe(q.parentNode);
 })();
 
-/* Avis d'utilisateurs : carrousel */
+/* Carrousel « À chacun sa coloc » (et, plus tard, avis d'utilisateurs) */
 (function () {
-  var sec = document.getElementById('avis');
+  var sec = document.querySelector('.avc');
   if (!sec) return;
   // textes d'exemple : visibles dans l'aperçu seulement, jamais sur le site en ligne
   if (sec.hasAttribute('data-exemple')) sec.hidden = /(^|\.)cohalinkk\.fr$/.test(location.hostname);
