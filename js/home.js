@@ -273,7 +273,35 @@
   function stop() { clearInterval(timer); }
   function play() { stop(); if (auto) timer = setInterval(function () { go(cur + 1); }, 6500); }
   // le visiteur prend la main : le défilement automatique s'arrête
-  function pick(n) { auto = false; stop(); go(n); }
+  function pick(n) {
+    auto = false; stop();
+    if (!pinned) { go(n); return; }
+    n = Math.max(0, Math.min(S.length - 1, n));
+    var start = sec.getBoundingClientRect().top + window.pageYOffset - TOP;
+    window.scrollTo({ top: start + (sec.offsetHeight - wrap.offsetHeight) * (n + .5) / S.length, behavior: 'smooth' });
+  }
+  /* section épinglée : le défilement de la page fait passer les avis un par un */
+  var wrap = sec.querySelector('.wrap'), TOP = 72, pinned = false, lastW = 0, tick = false;
+  var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function follow() {
+    tick = false;
+    if (!pinned) return;
+    var p = (TOP - sec.getBoundingClientRect().top) / (sec.offsetHeight - wrap.offsetHeight);
+    go(Math.max(0, Math.min(S.length - 1, Math.floor(p * S.length))));
+  }
+  function fit() {
+    if (calm || window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    sec.classList.remove('is-pin');
+    pinned = wrap.offsetHeight <= window.innerHeight - TOP;   // sinon l'avis serait coupé : carrousel classique
+    sec.classList.toggle('is-pin', pinned);
+    auto = !pinned;
+    if (pinned) stop();
+    follow();
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(follow); } }, { passive: true });
+  addEventListener('resize', fit);
+  fit();
   D.forEach(function (d, i) { d.addEventListener('click', function () { pick(i); }); });
   box.addEventListener('mouseenter', stop);
   box.addEventListener('mouseleave', play);

@@ -178,7 +178,7 @@
 .av-s.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .12s,transform .6s cubic-bezier(.2,.8,.2,1) .08s}
 .avc .av-s figcaption{justify-content:center}
 .avc .av-s figcaption span{text-align:center}
-.av-s blockquote{margin:auto 0;font-size:clamp(20px,2vw,26px);line-height:1.5;color:#fff;text-wrap:balance}
+.av-s blockquote{margin:auto 0;font-size:clamp(18px,1.75vw,23px);line-height:1.5;color:#fff;text-wrap:balance}
 .av-s blockquote::before,.av-s blockquote::after{font:400 1.7em/0 var(--display);color:var(--lime);vertical-align:-.28em}
 .av-s blockquote::before{content:"“";margin-right:.12em}
 .av-s blockquote::after{content:"”";margin-left:.08em}
@@ -192,6 +192,10 @@
 .avc-d button:hover::before{background:var(--navy)}
 .avc-d button[aria-current]::before{background:var(--blue);transform:scale(1.25)}
 .avc-d button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px;border-radius:8px}
+/* Avis épinglés : la section reste à l'écran, le défilement fait passer les commentaires */
+.avc.is-pin{padding:0;height:280vh;position:relative}
+.avc.is-pin>.wrap{position:sticky;top:72px;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center}
+.avc.is-pin .avc-c{width:100%}
 .donner{border-top:1px solid var(--rule)}
 .donner-g{display:grid;grid-template-columns:1.1fr .9fr;gap:72px;align-items:center}
 .donner .lead{margin:18px 0 30px;max-width:46ch}

@@ -11,6 +11,12 @@
     if (presse) presse.checked = true;
   }
 
+  /* contact.html?sujet=proprietaire : présélectionne le profil Propriétaire */
+  if (/[?&]sujet=proprietaire/.test(location.search)) {
+    var proprio = form.querySelector('input[name="profil"][value="Propriétaire"]');
+    if (proprio) proprio.checked = true;
+  }
+
   function say(text, ok) {
     msg.textContent = text;
     msg.className = 'form-msg ' + (ok ? 'ok' : 'err');
