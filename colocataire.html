@@ -218,16 +218,30 @@
 </section>
 
 <!-- ========== AVIS D'UTILISATEURS ==========
-     Section prête mais masquée : retirer l'attribut « hidden » une fois les vrais avis reçus.
-     N'y mettre que des avis réels, avec l'accord écrit de leur auteur. -->
-<section class="section temo" id="avis" aria-labelledby="temo-t" hidden>
+     Textes d'exemple : tant que l'attribut « data-exemple » est présent, la section reste
+     masquée sur cohalinkk.fr et ne s'affiche que dans l'aperçu (voir js/home.js).
+     Pour la mettre en ligne : remplacer par de vrais avis (accord écrit de leur auteur),
+     puis retirer « hidden » et « data-exemple ». Photo : <img class="av-p" src="…" alt="">. -->
+<section class="section avc" id="avis" aria-labelledby="avc-t" data-exemple hidden>
   <div class="wrap">
-    <h2 class="h2" id="temo-t">Ils ont testé <span class="hl">CohaLinkk.</span></h2>
-    <div class="temo-l">
-      <figure><blockquote>« [Texte de l'avis] »</blockquote><figcaption><b>[Prénom], [âge] ans</b><span>[Étudiante / jeune actif…], [ville]</span><small>Avis reçu en [mois année]</small></figcaption></figure>
-      <figure><blockquote>« [Texte de l'avis] »</blockquote><figcaption><b>[Prénom], [âge] ans</b><span>[Étudiante / jeune actif…], [ville]</span><small>Avis reçu en [mois année]</small></figcaption></figure>
-      <figure><blockquote>« [Texte de l'avis] »</blockquote><figcaption><b>[Prénom], [âge] ans</b><span>[Étudiante / jeune actif…], [ville]</span><small>Avis reçu en [mois année]</small></figcaption></figure>
+    <h2 class="h2" id="avc-t">Ils ont testé <span class="hl">CohaLinkk.</span></h2>
+    <div class="avc-c" id="avc" role="group" aria-roledescription="carrousel" aria-label="Avis d'utilisateurs">
+      <div class="avc-l">
+        <figure class="av-s is-on">
+          <blockquote>Ici, le premier avis&nbsp;: ce que cherchait cette personne, comment l'app l'a aidée, et ce que ça a changé pour elle.</blockquote>
+          <figcaption><span class="av-p" aria-hidden="true">?</span><span><b>Prénom, âge</b><small>Situation, ville</small></span></figcaption>
+        </figure>
+        <figure class="av-s">
+          <blockquote>Ici, l'avis d'une personne qui a trouvé ses colocs grâce au matching.</blockquote>
+          <figcaption><span class="av-p" aria-hidden="true">?</span><span><b>Prénom, âge</b><small>Situation, ville</small></span></figcaption>
+        </figure>
+        <figure class="av-s">
+          <blockquote>Ici, l'avis d'un groupe qui a fait une seule demande, tous ensemble, pour le même logement.</blockquote>
+          <figcaption><span class="av-p" aria-hidden="true">?</span><span><b>Prénom, âge</b><small>Situation, ville</small></span></figcaption>
+        </figure>
+      </div>
     </div>
+    <div class="avc-d"><button type="button" aria-label="Avis 1 sur 3" aria-current="true"></button><button type="button" aria-label="Avis 2 sur 3"></button><button type="button" aria-label="Avis 3 sur 3"></button></div>
   </div>
 </section>
 

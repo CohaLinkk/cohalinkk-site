@@ -252,3 +252,37 @@
     if (e[0].isIntersecting) t = setInterval(next, 3600);
   }, { threshold: .4 }).observe(q.parentNode);
 })();
+
+/* Avis d'utilisateurs : carrousel */
+(function () {
+  var sec = document.getElementById('avis');
+  if (!sec) return;
+  // textes d'exemple : visibles dans l'aperçu seulement, jamais sur le site en ligne
+  if (sec.hasAttribute('data-exemple')) sec.hidden = /(^|\.)cohalinkk\.fr$/.test(location.hostname);
+  if (sec.hidden) return;
+  var box = document.getElementById('avc');
+  var S = [].slice.call(sec.querySelectorAll('.av-s')), D = [].slice.call(sec.querySelectorAll('.avc-d button'));
+  var cur = 0, timer = 0, auto = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function go(n) {
+    n = (n + S.length) % S.length;
+    if (n === cur) return;
+    S.forEach(function (s, i) { s.classList.toggle('is-out', i === cur); s.classList.toggle('is-on', i === n); });
+    D.forEach(function (d, i) { if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    cur = n;
+  }
+  function stop() { clearInterval(timer); }
+  function play() { stop(); if (auto) timer = setInterval(function () { go(cur + 1); }, 6500); }
+  // le visiteur prend la main : le défilement automatique s'arrête
+  function pick(n) { auto = false; stop(); go(n); }
+  D.forEach(function (d, i) { d.addEventListener('click', function () { pick(i); }); });
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', play);
+  var x0 = null;
+  box.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+  addEventListener('pointerup', function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) pick(cur + (dx < 0 ? 1 : -1));
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) play(); else stop(); }, { threshold: .4 }).observe(box);
+})();
