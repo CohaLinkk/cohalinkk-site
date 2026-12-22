@@ -126,8 +126,8 @@
   if (!links.length) return;
   var targets = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   function spy() {
-    var y = window.innerHeight * .35, cur = -1;
-    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= y) cur = i; });
+    var y = window.innerHeight * .35, cur = -1, best = -Infinity;
+    targets.forEach(function (t, i) { if (!t) return; var r = t.getBoundingClientRect().top; if (r <= y && r > best) { best = r; cur = i; } });
     links.forEach(function (a, i) {
       var on = i === cur;
       a.classList.toggle('is-active', on);

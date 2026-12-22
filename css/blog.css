@@ -236,3 +236,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 #blog .art .bx p+p,#blog .art .bx ul+p{margin-top:10px}
 #blog .art .src h2{font-size:18px;font-weight:400}
 #blog .art .lead{font-size:18px;line-height:1.6}
+
+/* Retour à l'accueil du site */
+#blog .to-home{display:inline-block;margin:0 0 18px;font-size:15px;font-weight:500;color:var(--blue,#1E40AF);text-decoration:none}
+#blog .to-home:hover{text-decoration:underline}

@@ -30,22 +30,47 @@
   <div class="wrap" style="position:relative">
     <div class="top-bar">
       <a class="logo" href="index.html" aria-label="CohaLinkk – accueil"><img src="assets/v3/logo.svg" alt="" width="160" height="34"></a>
-      <nav class="nav" aria-label="Navigation principale">
-        <a href="colocataire.html">Colocataires</a>
-        <a href="proprietaire.html" aria-current="page">Propriétaires</a>
-        <a href="a-propos.html">À propos</a>
-        <a href="blog.html">Blog</a>
+      <nav class="nav nav--toc" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#differences">Notre concept</a>
+        <a href="index.html#mission">Notre histoire</a>
+        <span class="dd-sep" aria-hidden="true"></span>
+        <div class="dd is-cur">
+          <button class="dd-b" type="button" aria-haspopup="true" aria-expanded="false">Explorer<svg aria-hidden="true" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 4 4 4-4"/></svg></button>
+          <div class="dd-m">
+            <a href="colocataire.html"><b>Colocataires</b><small>Trouver sa coloc, sans galère</small></a>
+            <a href="proprietaire.html" aria-current="page"><b>Propriétaires</b><small>Proposer son logement, gratuitement</small></a>
+            <span class="dd-line" aria-hidden="true"></span>
+            <a class="dd-s" href="index.html#villes">Nos villes</a>
+            <a class="dd-s" href="faq.html">FAQ</a>
+            <a class="dd-s" href="a-propos.html">À propos</a>
+            <a class="dd-s" href="blog.html">Blog</a>
+            <a class="dd-s" href="presse.html">Presse</a>
+            <a class="dd-s" href="contact.html">Contact</a>
+          </div>
+        </div>
       </nav>
       <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
-    <nav class="mnav" id="mnav" aria-label="Menu mobile" hidden>
+    <nav class="mnav mnav--toc" id="mnav" aria-label="Menu mobile" hidden>
+      <a href="index.html">Accueil</a>
+      <a href="index.html#differences">Notre concept</a>
+      <a href="index.html#mission">Notre histoire</a>
+      <span class="mnav-sep" aria-hidden="true"></span>
       <a href="colocataire.html">Colocataires</a>
       <a href="proprietaire.html" aria-current="page">Propriétaires</a>
-      <a href="a-propos.html">À propos</a>
-        <a href="blog.html">Blog</a>
+      <span class="mnav-sep" aria-hidden="true"></span>
+      <div class="mnav-2">
+        <a class="mnav-page" href="index.html#villes">Nos villes</a>
+        <a class="mnav-page" href="faq.html">FAQ</a>
+        <a class="mnav-page" href="a-propos.html">À propos</a>
+        <a class="mnav-page" href="blog.html">Blog</a>
+        <a class="mnav-page" href="presse.html">Presse</a>
+        <a class="mnav-page" href="contact.html">Contact</a>
+      </div>
       <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
     </nav>
   </div>

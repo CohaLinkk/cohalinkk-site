@@ -24,6 +24,18 @@
     });
   }
 
+  /* Menu « Explorer » : survol, clic et clavier */
+  document.querySelectorAll('.dd').forEach(function (el) {
+    var b = el.querySelector('.dd-b');
+    function set(o) { el.classList.toggle('is-open', o); b.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+    var hover = window.matchMedia('(hover: hover)').matches;
+    b.addEventListener('click', function (e) { e.stopPropagation(); set(hover && e.detail ? true : !el.classList.contains('is-open')); });
+    if (hover) { el.addEventListener('mouseenter', function () { set(true); }); el.addEventListener('mouseleave', function () { set(false); }); }
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); b.focus(); } });
+    el.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', function (e) { if (!el.contains(e.target)) set(false); });
+  });
+
   /* Compteurs */
   function count(el) {
     var end = parseInt(el.getAttribute('data-count'), 10);

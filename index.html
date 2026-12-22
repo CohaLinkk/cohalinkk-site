@@ -35,7 +35,8 @@
   <div class="wrap" style="position:relative">
     <div class="top-bar">
       <a class="logo" href="index.html" aria-label="CohaLinkk – accueil"><img src="assets/v3/logo.svg" alt="" width="160" height="34"></a>
-      <nav class="nav nav--toc" aria-label="Sommaire de la page">
+      <nav class="nav nav--toc" aria-label="Navigation principale">
+        <a href="#hero">Accueil</a>
         <a href="#differences">Notre concept</a>
         <a href="#mission">Notre histoire</a>
         <span class="dd-sep" aria-hidden="true"></span>
@@ -60,16 +61,21 @@
       </button>
     </div>
     <nav class="mnav mnav--toc" id="mnav" aria-label="Menu mobile" hidden>
+      <a href="#hero">Accueil</a>
       <a href="#differences">Notre concept</a>
-      <a href="#villes">Nos villes</a>
       <a href="#mission">Notre histoire</a>
-      <a href="#partenaires">Partenaires</a>
-      <a href="#faq">FAQ</a>
       <span class="mnav-sep" aria-hidden="true"></span>
-      <a class="mnav-page" href="colocataire.html">Colocataires</a>
-      <a class="mnav-page" href="proprietaire.html">Propriétaires</a>
-      <a class="mnav-page" href="a-propos.html">À propos</a>
-      <a class="mnav-page" href="blog.html">Blog</a>
+      <a href="colocataire.html">Colocataires</a>
+      <a href="proprietaire.html">Propriétaires</a>
+      <span class="mnav-sep" aria-hidden="true"></span>
+      <div class="mnav-2">
+        <a class="mnav-page" href="#villes">Nos villes</a>
+        <a class="mnav-page" href="#faq">FAQ</a>
+        <a class="mnav-page" href="a-propos.html">À propos</a>
+        <a class="mnav-page" href="blog.html">Blog</a>
+        <a class="mnav-page" href="presse.html">Presse</a>
+        <a class="mnav-page" href="contact.html">Contact</a>
+      </div>
       <a class="btn btn--blue" href="app.html">Télécharger l'app</a>
     </nav>
   </div>
@@ -435,14 +441,6 @@
 <script src="js/consent.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/home.js" defer></script>
-<script>
-(function(){var d=document.querySelectorAll('.dd');d.forEach(function(el){var b=el.querySelector('.dd-b');
-function set(o){el.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o)}
-b.addEventListener('click',function(e){e.stopPropagation();var o=!el.classList.contains('is-open');d.forEach(function(x){x.classList.remove('is-open')});set(o)});
-el.addEventListener('mouseenter',function(){set(true)});el.addEventListener('mouseleave',function(){set(false)});
-el.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus()}})});
-document.addEventListener('click',function(){d.forEach(function(x){x.classList.remove('is-open');x.querySelector('.dd-b').setAttribute('aria-expanded','false')})})})();
-</script>
 <script>
 (function(){var d=document.documentElement;d.classList.add('s2js');
 var els=document.querySelectorAll('#constat .s2-block,#constat .s2-chips,#constat .mk'),ph=document.querySelector('#constat .s2-phone');

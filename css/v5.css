@@ -690,3 +690,14 @@ html{scroll-behavior:smooth}
 }
 @media(max-width:1020px){.mk-grid{gap:36px}}
 @media(max-width:680px){.mk-grid{grid-template-columns:1fr;gap:28px}.mk{justify-self:center}}
+
+/* Menu commun à toutes les pages (ordinateur et téléphone) */
+.dd.is-cur .dd-b{color:var(--blue);box-shadow:inset 0 -3px 0 rgba(198,243,109,.95)}
+.nav--toc .dd-m a[aria-current="page"],.nav--toc .dd-m a[aria-current="page"] b{color:var(--blue);background:none;box-shadow:none}
+@media(max-width:1020px){
+  .mnav{max-height:calc(100vh - 96px);max-height:calc(100svh - 96px);overflow-y:auto;z-index:70}
+  .mnav--toc a:not(.btn){padding:12px 14px}
+  .mnav--toc a[aria-current="page"]:not(.btn){color:var(--blue)}
+  .mnav-2{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:1020px){.top .mnav .btn--blue{display:flex;justify-content:center}}
