@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Télécharger CohaLinkk – App Store et Google Play</title>
-<meta name="description" content="Télécharge l'application CohaLinkk sur l'App Store ou Google Play.">
+<meta name="description" content="Téléchargez l'application CohaLinkk sur l'App Store ou Google Play.">
 <link rel="canonical" href="https://cohalinkk.fr/app.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Télécharger CohaLinkk – App Store et Google Play">
-<meta property="og:description" content="Télécharge l'application CohaLinkk sur l'App Store ou Google Play.">
+<meta property="og:description" content="Téléchargez l'application CohaLinkk sur l'App Store ou Google Play.">
 <meta property="og:url" content="https://cohalinkk.fr/app.html">
 <meta property="og:image" content="https://cohalinkk.fr/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,7 +55,7 @@
 <section class="dl">
   <img src="assets/v3/logo-mark.png" alt="" width="72" height="72">
   <h1>Télécharger CohaLinkk</h1>
-  <p id="status" role="status">Détection de ton appareil…</p>
+  <p id="status" role="status">Détection de votre appareil…</p>
   <div id="buttons" class="dl-btns" hidden><div class="stores">
         <a class="store" href="https://apps.apple.com/fr/app/cohalinkk/id6747823273">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
@@ -84,7 +84,7 @@ const APP_STORE_URL="https://apps.apple.com/fr/app/cohalinkk/id6747823273?itscg=
 const PLAY_STORE_URL="https://play.google.com/store/apps/details?id=fr.cohalinkk.app&hl=fr";
 (function(){
   var ua=navigator.userAgent||navigator.vendor||window.opera, st=document.getElementById("status"), bt=document.getElementById("buttons");
-  function show(){st.textContent="Choisis ta plateforme pour télécharger l'application";bt.hidden=false}
+  function show(){st.textContent="Choisissez votre plateforme pour télécharger l'application";bt.hidden=false}
   var links=bt.querySelectorAll("a.store"); if(links[0])links[0].href=APP_STORE_URL; if(links[1])links[1].href=PLAY_STORE_URL;
   if(/iPad|iPhone|iPod/.test(ua)&&!window.MSStream){st.textContent="Redirection vers l'App Store…";setTimeout(function(){location.href=APP_STORE_URL},500)}
   else if(/android/i.test(ua)){st.textContent="Redirection vers le Play Store…";setTimeout(function(){location.href=PLAY_STORE_URL},500)}

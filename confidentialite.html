@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exercer mes droits sur mes données – CohaLinkk</title>
-<meta name="description" content="Formulaire pour accéder à tes données, les corriger, les supprimer ou poser une question sur la confidentialité.">
+<meta name="description" content="Formulaire pour accéder à vos données, les corriger, les supprimer ou poser une question sur la confidentialité.">
 <link rel="canonical" href="https://cohalinkk.fr/confidentialite.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Exercer mes droits sur mes données – CohaLinkk">
-<meta property="og:description" content="Formulaire pour accéder à tes données, les corriger, les supprimer ou poser une question sur la confidentialité.">
+<meta property="og:description" content="Formulaire pour accéder à vos données, les corriger, les supprimer ou poser une question sur la confidentialité.">
 <meta property="og:url" content="https://cohalinkk.fr/confidentialite.html">
 <meta property="og:image" content="https://cohalinkk.fr/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,11 +51,11 @@
 </header>
 
 <main id="contenu">
-<div class="wrap"><section class="page-hero"><p class="kicker">Mes données</p><h1>Exercer mes droits sur mes données</h1><p class="lead">Accès, suppression, rectification… Dis-nous ce dont tu as besoin, on s'en occupe.</p></section></div>
+<div class="wrap"><section class="page-hero"><p class="kicker">Mes données</p><h1>Exercer mes droits sur mes données</h1><p class="lead">Accès, suppression, rectification… Dites-nous ce dont vous avez besoin, nous nous en occupons.</p></section></div>
 <section class="section" style="padding-top:48px"><div class="wrap contact-grid">
 <aside class="contact-aside">
-  <div class="box"><h3>Tes droits</h3><p>Accès, rectification, suppression, opposition, portabilité : utilise ce formulaire pour toute demande liée à tes données personnelles.</p></div>
-  <div class="box"><h3>Besoin d'aide ?</h3><p>Écris-nous à <a href="mailto:contact@cohalinkk.fr">contact@cohalinkk.fr</a>. Pour savoir comment on traite tes données, lis notre <a href="politique-confidentialite.html">politique de confidentialité</a>.</p></div>
+  <div class="box"><h3>Vos droits</h3><p>Accès, rectification, suppression, opposition, portabilité : utilisez ce formulaire pour toute demande liée à vos données personnelles.</p></div>
+  <div class="box"><h3>Besoin d'aide ?</h3><p>Écrivez-nous à <a href="mailto:contact@cohalinkk.fr">contact@cohalinkk.fr</a>. Pour savoir comment nous traitons vos données, lisez notre <a href="politique-confidentialite.html">politique de confidentialité</a>.</p></div>
 </aside>
 <form class="form" id="privacy-form" action="/api/contact" method="post" novalidate>
   <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
@@ -75,7 +75,7 @@
   <div class="field"><label for="email">E-mail <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" required autocomplete="email"></div>
   <div class="field"><label for="telephone">Téléphone (facultatif)</label><input id="telephone" name="telephone" type="tel" autocomplete="tel"></div>
   <div class="field"><label for="identifiant_utilisateur">Identifiant ou e-mail de connexion à l'app (facultatif)</label><input id="identifiant_utilisateur" name="identifiant_utilisateur" type="text"></div>
-  <div class="field"><label for="message">Ta demande <span aria-hidden="true">*</span></label><textarea id="message" name="message" required minlength="50"></textarea><small class="hint"><span id="message-counter">0</span>/50 caractères minimum</small></div>
+  <div class="field"><label for="message">Votre demande <span aria-hidden="true">*</span></label><textarea id="message" name="message" required minlength="50"></textarea><small class="hint"><span id="message-counter">0</span>/50 caractères minimum</small></div>
   <div class="field"><label for="urgence">Niveau d'urgence</label>
     <select id="urgence" name="urgence"><option value="normale">Normale</option><option value="urgente">Urgente</option><option value="tres_urgente">Très urgente</option></select></div>
   <fieldset class="field" style="border:0;padding:0;margin:0"><legend style="margin-bottom:10px">Réponse souhaitée par</legend>
@@ -95,14 +95,14 @@
   function say(x,ok){msg.textContent=x;msg.className="form-msg "+(ok?"ok":"err")}
   f.addEventListener("submit",function(e){
     e.preventDefault();
-    if(!f.type_demande.value){say("Choisis le type de demande.");f.type_demande.focus();return}
-    if(!f.prenom.value.trim()||!f.nom.value.trim()){say("Indique ton prénom et ton nom.");return}
-    if(!f.email.value||!f.email.checkValidity()){say("Indique une adresse e-mail valide.");f.email.focus();return}
-    if(t.value.trim().length<50){say("Décris ta demande en 50 caractères minimum.");t.focus();return}
-    if(!f.rgpd_consent.checked){say("Coche la case pour accepter le traitement de tes données.");return}
+    if(!f.type_demande.value){say("Choisissez le type de demande.");f.type_demande.focus();return}
+    if(!f.prenom.value.trim()||!f.nom.value.trim()){say("Indiquez votre prénom et votre nom.");return}
+    if(!f.email.value||!f.email.checkValidity()){say("Indiquez une adresse e-mail valide.");f.email.focus();return}
+    if(t.value.trim().length<50){say("Décrivez votre demande en 50 caractères minimum.");t.focus();return}
+    if(!f.rgpd_consent.checked){say("Cochez la case pour accepter le traitement de vos données.");return}
     btn.disabled=true;say("Envoi en cours…",true);
-    fetch(f.action,{method:"POST",body:new FormData(f)}).then(function(r){if(!r.ok)throw new Error(r.status);f.reset();n.textContent="0";say("Demande envoyée. Notre équipe te répond dans les meilleurs délais.",true)})
-    .catch(function(){say("Erreur lors de l'envoi. Réessaie ou écris-nous à contact@cohalinkk.fr.")}).then(function(){btn.disabled=false});
+    fetch(f.action,{method:"POST",body:new FormData(f)}).then(function(r){if(!r.ok)throw new Error(r.status);f.reset();n.textContent="0";say("Demande envoyée. Notre équipe vous répond dans les meilleurs délais.",true)})
+    .catch(function(){say("Erreur lors de l'envoi. Réessayez ou écrivez-nous à contact@cohalinkk.fr.")}).then(function(){btn.disabled=false});
   });
 })();
 </script>

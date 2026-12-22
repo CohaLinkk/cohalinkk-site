@@ -59,8 +59,8 @@
     banner = document.createElement('div');
     banner.className = 'cookie'; banner.setAttribute('role', 'dialog'); banner.setAttribute('aria-labelledby', 'ck-t');
     banner.innerHTML =
-      '<p class="cookie-t" id="ck-t">Ta vie privée, ton choix</p>' +
-      '<p>Avec ton accord, on utilise Google Analytics pour mesurer l\'audience du site et les clics vers le téléchargement de l\'app. Sans ton accord, aucun cookie de mesure n\'est déposé. ' +
+      '<p class="cookie-t" id="ck-t">Votre vie privée, votre choix</p>' +
+      '<p>Avec votre accord, nous utilisons Google Analytics pour mesurer l\'audience du site et les clics vers le téléchargement de l\'app. Sans votre accord, aucun cookie de mesure n\'est déposé. ' +
       '<a href="politique-confidentialite.html#cookies">En savoir plus</a></p>' +
       '<div class="cookie-btns"><button type="button" class="btn btn--ghost" data-c="denied">Tout refuser</button>' +
       '<button type="button" class="btn btn--ghost" data-c="granted">Tout accepter</button></div>';
