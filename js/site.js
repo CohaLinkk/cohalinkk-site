@@ -24,6 +24,26 @@
     });
   }
 
+  /* Prise de rendez-vous : Calendly n'est chargé qu'au clic (aucun cookie tiers avant).
+     S'il ne peut pas se charger, la page de réservation s'ouvre dans un nouvel onglet. */
+  var cal = null;
+  function calendly() {
+    if (!cal) cal = new Promise(function (ok, ko) {
+      var c = document.createElement('link'), s = document.createElement('script');
+      c.rel = 'stylesheet'; c.href = 'https://assets.calendly.com/assets/external/widget.css';
+      s.src = 'https://assets.calendly.com/assets/external/widget.js';
+      s.onload = function () { if (window.Calendly) ok(); else ko(); }; s.onerror = ko;
+      document.head.appendChild(c); document.head.appendChild(s);
+    });
+    return cal;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-rdv]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    calendly().then(function () { window.Calendly.initPopupWidget({ url: a.href }); }, function () { window.open(a.href, '_blank', 'noopener'); });
+  });
+
   /* Menu « Explorer » : survol, clic et clavier */
   document.querySelectorAll('.dd').forEach(function (el) {
     var b = el.querySelector('.dd-b');
