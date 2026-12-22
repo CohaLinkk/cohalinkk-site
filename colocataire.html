@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="css/v4.css">
 <link rel="stylesheet" href="css/v5.css">
 <link rel="stylesheet" href="css/scenes.css">
-<style>#hero .hero-copy h1{text-transform:uppercase;font-size:clamp(40px,4.8vw,68px);line-height:1.02;letter-spacing:.005em}</style>
+
 
 </head>
 <body>
@@ -79,13 +79,24 @@
 </header>
 
 <main id="contenu">
-<section class="hero hero5" id="hero">
+<section class="hero hero5 hero-coloc" id="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="avail"><i aria-hidden="true"></i>Disponible sur iOS et Android</p>
-      <h1>Le bon logement, avec <span class="hl">les bonnes personnes.</span></h1>
-      <p class="kick5">Il est temps de simplifier la colocation.</p>
-      <p class="lead">Déjà plus de <span class="ft">500 utilisateurs</span> nous ont rejoints&nbsp;!<br><strong>Trouvez votre prochaine colocation</strong> et/ou vos prochains colocataires&nbsp;!</p>
+      <h1>Choisissez la&nbsp;chambre, et <span class="hl">les&nbsp;colocs</span> qui vont&nbsp;avec.</h1>
+      <div class="qc" id="qc">
+        <p class="qc-l" id="qc-l">Vous cherchez</p>
+        <div class="qc-tabs" role="tablist" aria-labelledby="qc-l">
+          <button type="button" role="tab" id="qt0" aria-controls="qp0" aria-selected="true" data-from="0" data-seek="5">Une chambre</button>
+          <button type="button" role="tab" id="qt1" aria-controls="qp1" aria-selected="false" tabindex="-1" data-from="7.6" data-seek="7.5">Des colocataires</button>
+          <button type="button" role="tab" id="qt2" aria-controls="qp2" aria-selected="false" tabindex="-1" data-from="16.2" data-seek="16.1">À plusieurs</button>
+          <i class="qc-bar" aria-hidden="true"></i>
+        </div>
+        <div class="qc-pans">
+          <p role="tabpanel" id="qp0" aria-labelledby="qt0" class="is-on">Parcourez des annonces vérifiées et découvrez <strong>qui vit déjà dans le logement</strong> avant d'envoyer votre demande.</p>
+          <p role="tabpanel" id="qp1" aria-labelledby="qt1">Faites défiler les profils, repérez ceux qui ont <strong>le même rythme de vie que vous</strong> et envoyez le premier message.</p>
+          <p role="tabpanel" id="qp2" aria-labelledby="qt2">Formez votre groupe dans l'app, puis faites <strong>une seule demande, tous ensemble</strong>, pour le même logement.</p>
+        </div>
+      </div>
       <div class="stores">
         <a class="store" href="https://apps.apple.com/fr/app/cohalinkk/id6747823273">
           <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.4-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
@@ -96,10 +107,7 @@
           <span><small>Disponible sur</small><b>Google Play</b></span>
         </a>
       </div>
-      <div class="proof5" aria-label="CohaLinkk en France">
-        <div class="pstat" tabindex="0" data-n="500" data-pre="+"><b class="pnum">+500</b><span class="plbl">colocataires</span><i class="rays" aria-hidden="true"><s></s><s></s><s></s><s></s></i></div>
-        <div class="pstat" tabindex="0" data-n="15" data-pre="+"><b class="pnum">+15</b><span class="plbl">villes en France</span><i class="rays" aria-hidden="true"><s></s><s></s><s></s><s></s></i></div>
-      </div>
+      <p class="qc-proof">Téléchargement gratuit. Déjà plus de 500 utilisateurs, dans plus de 15 villes.</p>
     </div>
 
     <div class="stage">

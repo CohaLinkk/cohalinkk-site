@@ -189,3 +189,53 @@
   function ask(){ if(!tick){ tick=true; requestAnimationFrame(draw); } }
   addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); draw();
 })();
+
+/* Page Colocataires : « Vous cherchez… ». Le choix suit la vidéo du téléphone ;
+   dès que le visiteur choisit lui-même, il garde la main. */
+(function () {
+  var q = document.getElementById('qc');
+  if (!q) return;
+  var tabs = [].slice.call(q.querySelectorAll('[role=tab]'));
+  var pans = [].slice.call(q.querySelectorAll('[role=tabpanel]'));
+  var bar = q.querySelector('.qc-bar');
+  var video = document.querySelector('.hero-coloc .phone video');
+  var cur = 0, libre = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function place() { bar.style.transform = 'translateX(' + tabs[cur].offsetLeft + 'px) scaleX(' + tabs[cur].offsetWidth + ')'; }
+  function show(i) {
+    if (i !== cur) {
+      cur = i;
+      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      pans.forEach(function (p, k) { p.classList.toggle('is-on', k === i); });
+    }
+    place();
+  }
+  function choose(i) {
+    libre = false;
+    show(i);
+    var t = +tabs[i].getAttribute('data-seek');
+    if (video && video.seekable.length && video.seekable.end(0) >= t) video.currentTime = t;
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { choose(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = (i + d + tabs.length) % tabs.length;
+      choose(n); tabs[n].focus();
+    });
+  });
+  // on ne change rien pendant que le visiteur survole ou parcourt ce bloc
+  var pause = false;
+  q.addEventListener('mouseenter', function () { pause = true; });
+  q.addEventListener('mouseleave', function () { pause = false; });
+  if (video) video.addEventListener('timeupdate', function () {
+    if (!libre || pause || q.contains(document.activeElement)) return;
+    var i = 0;
+    tabs.forEach(function (t, k) { if (video.currentTime >= +t.getAttribute('data-from')) i = k; });
+    if (i !== cur) show(i);
+  });
+  place();
+  addEventListener('resize', place);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+})();
