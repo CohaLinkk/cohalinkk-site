@@ -120,3 +120,7 @@
 .sent .row{overflow:hidden}
 .sent .row>div{flex:1;min-width:0}
 .sent .mini{flex:none;margin-left:0}
+
+/* Colocataires : la bulle « Dossier unique » se place en haut à droite, sans couvrir « Dossier créé » */
+.notif.n3--haut{left:auto;right:-195px;top:104px}
+@media(max-width:640px){.notif.n3--haut{right:-58px;top:46px}}
