@@ -121,6 +121,17 @@
 .sent .row>div{flex:1;min-width:0}
 .sent .mini{flex:none;margin-left:0}
 
-/* Colocataires : la bulle « Dossier unique » se place en haut à droite, sans couvrir « Dossier créé » */
-.notif.n3--haut{left:auto;right:-195px;top:104px}
-@media(max-width:640px){.notif.n3--haut{right:-58px;top:46px}}
+/* Colocataires : les bulles restent à côté du téléphone, jamais dessus */
+.stage--libre .notif{left:calc(100% + 26px);right:auto;width:184px;padding:12px 14px;gap:10px;transform:translateY(14px) scale(.96)}
+.stage--libre .notif.is-on{transform:none}
+.stage--libre .notif strong{font-size:14px}
+.stage--libre .notif small{font-size:12.5px;display:block}
+.stage--libre .notif .ic{flex:0 0 34px;width:34px;height:34px}
+.stage--libre .n1{top:150px}
+.stage--libre .n2{top:250px}
+.stage--libre .n3{top:120px}
+@media(max-width:720px){
+  .stage--libre .notif{display:flex;top:calc(100% + 22px);left:50%;width:236px;margin-left:-118px}
+}
+@media(min-width:1021px) and (max-width:1240px){.stage--libre .phone-wrap{margin-left:-220px}}
+@media(min-width:1021px) and (max-width:1120px){.stage--libre .phone-wrap{margin-left:-255px}}
