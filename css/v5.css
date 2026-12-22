@@ -623,3 +623,7 @@ html{scroll-behavior:smooth}
 .s2-plus svg{width:16px;height:16px}
 .s2-pill{flex:1;height:34px;border:1px solid var(--rule);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 14px;font-size:14px;color:var(--muted-2);background:#fff}
 .s2-pill svg{width:18px;height:18px;color:var(--muted-2)}
+
+/* Photo des cofondatrices : image entière, sans recadrage */
+.mission .m-intro .photo{max-width:600px}
+.mission .m-intro .photo img,.mission .m-intro .photo:hover img{aspect-ratio:auto!important;height:auto!important;object-fit:contain;transform:none!important}
