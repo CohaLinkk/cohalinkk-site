@@ -144,3 +144,48 @@
     });
   });
 })();
+
+/* Notre histoire : animation des textes au-dessus de la photo */
+(function(){
+  var box=document.querySelector('.mission .m-intro');
+  if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var h=box.querySelector('.h2'), lead=box.querySelector('.m-lead');
+  if(!h||!lead) return;
+  /* titre : un bloc par mot, la ponctuation reste collée au mot */
+  var n=0, cur=null, out=document.createDocumentFragment();
+  function unit(){ if(!cur){ cur=document.createElement('span'); cur.className='mw'; cur.style.setProperty('--i',n++); out.appendChild(cur);} return cur; }
+  Array.prototype.slice.call(h.childNodes).forEach(function(k){
+    if(k.nodeType!==3){ unit().appendChild(k); return; }
+    k.textContent.split(/(\s+)/).forEach(function(t){
+      if(!t) return;
+      if(/^\s+$/.test(t)){ cur=null; out.appendChild(document.createTextNode(' ')); }
+      else unit().appendChild(document.createTextNode(t));
+    });
+  });
+  h.textContent=''; h.appendChild(out);
+  /* paragraphes : un span par mot, sans toucher au gras */
+  var tw=document.createTreeWalker(lead,NodeFilter.SHOW_TEXT), nodes=[], words=[];
+  while(tw.nextNode()) if(tw.currentNode.textContent.trim()) nodes.push(tw.currentNode);
+  nodes.forEach(function(k){
+    var f=document.createDocumentFragment();
+    k.textContent.split(/(\s+)/).forEach(function(t){
+      if(!t) return;
+      if(/^\s+$/.test(t)){ f.appendChild(document.createTextNode(t)); return; }
+      var s=document.createElement('span'); s.className='mt'; s.textContent=t; f.appendChild(s); words.push(s);
+    });
+    k.parentNode.replaceChild(f,k);
+  });
+  box.classList.add('mi');
+  var lit=0, tick=false;
+  function draw(){
+    tick=false;
+    var vh=innerHeight, r=h.getBoundingClientRect(), l=lead.getBoundingClientRect();
+    if(r.top<vh*.85) box.classList.add('is-title');
+    /* commence quand le texte entre à 82 % de l'écran, terminé quand sa fin passe à 72 % */
+    var p=(vh*.82-l.top)/(l.height+vh*.1), upto=Math.ceil(Math.max(0,Math.min(1,p))*words.length);
+    for(;lit<upto;lit++) words[lit].classList.add('on');
+    if(lit>=words.length&&box.classList.contains('is-title')){ removeEventListener('scroll',ask); removeEventListener('resize',ask); }
+  }
+  function ask(){ if(!tick){ tick=true; requestAnimationFrame(draw); } }
+  addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); draw();
+})();

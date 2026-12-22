@@ -627,3 +627,11 @@ html{scroll-behavior:smooth}
 /* Photo des cofondatrices : image entière, sans recadrage */
 .mission .m-intro .photo{max-width:600px}
 .mission .m-intro .photo img,.mission .m-intro .photo:hover img{aspect-ratio:auto!important;height:auto!important;object-fit:contain;transform:none!important}
+
+/* Textes au-dessus de la photo : titre mot par mot, puis paragraphes qui s'éclairent au défilement (actif seulement avec JS) */
+.mi .h2 .mw{display:inline-block;white-space:nowrap;opacity:0;transform:translateY(.7em) rotate(4deg);transform-origin:0 100%;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms)}
+.mi.is-title .h2 .mw{opacity:1;transform:none}
+.mi .h2 .hl{background-size:0% 48%}
+.mi.is-title .h2 .hl{background-size:100% 48%;transition-delay:.95s}
+.mi .m-p .mt{opacity:.16;transition:opacity .45s ease}
+.mi .m-p .mt.on{opacity:1}
