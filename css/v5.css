@@ -608,8 +608,8 @@ html{scroll-behavior:smooth}
 @keyframes s2d{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
 .s2js .s2-phone.is-in .s2-m1 .s2-typ{animation:s2t 1.3s ease .4s both}
 .s2js .s2-phone.is-in .s2-m1 .s2-b{animation:s2b .5s ease 1.7s forwards}
-.s2js .s2-phone.is-in .s2-m2 .s2-typ{animation:s2t 1.3s ease 6s both}
-.s2js .s2-phone.is-in .s2-m2 .s2-b{animation:s2b .5s ease 7.3s forwards}
+.s2js .s2-phone.is-m2 .s2-m2 .s2-typ{animation:s2t 1.1s ease both}
+.s2js .s2-phone.is-m2 .s2-m2 .s2-b{animation:s2b .5s ease 1.1s forwards}
 .s2js .s2-phone.is-in .s2-typ u{animation:s2d .9s ease-in-out infinite}
 .s2js .s2-typ u:nth-child(2){animation-delay:.15s!important}.s2js .s2-typ u:nth-child(3){animation-delay:.3s!important}
 @media(max-width:1020px){.story2{width:auto;margin-left:0}.s2-grid{grid-template-columns:1fr;gap:36px}.s2-phone{margin:0 auto}}
@@ -635,3 +635,58 @@ html{scroll-behavior:smooth}
 .mi.is-title .h2 .hl{background-size:100% 48%;transition-delay:.95s}
 .mi .m-p .mt{opacity:.16;transition:opacity .45s ease}
 .mi .m-p .mt.on{opacity:1}
+
+/* Conversation : le téléphone reste fixe le temps que les deux bulles arrivent */
+@media(prefers-reduced-motion:no-preference){
+  .s2js .s2-track::after{content:"";display:block;height:110vh;height:110svh}
+  .s2js .s2-phone{position:sticky;top:var(--s2-top,84px)}
+}
+@media(min-width:1021px) and (prefers-reduced-motion:no-preference){.s2js .s2-side{position:sticky;top:100px}}
+
+/* Création de CohaLinkk : deux bulles se rejoignent, Link se dessine, l'app prend forme (état final visible sans animation) */
+.mk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.mk-grid .s2-p{margin:0}
+.mk{width:100%;max-width:480px;justify-self:end;background:var(--chalk);border-radius:28px;overflow:hidden}
+.mk-in{position:relative;aspect-ratio:1}
+.mk-in>svg{display:block;width:100%;height:100%}
+.mk-word{position:absolute;left:36.46%;top:58.6%;width:27.08%;aspect-ratio:1262/230;overflow:hidden}
+.mk-word img{position:absolute;max-width:none;width:158.5%;height:auto;left:-56.2%;top:-92.6%}
+.mk-logo{transform:scale(.27)}
+.mk-l{stroke-opacity:0;stroke-dasharray:1}
+.mk-b,.mk-ring{opacity:0;transform-box:fill-box;transform-origin:center}
+.mk-eye,.mk-bar{transform-box:fill-box;transform-origin:center}
+.mk-bar{transform-origin:left center}
+.mk-fr{stroke-dasharray:1}
+@keyframes mkb{0%{opacity:0;transform:translateX(calc(var(--k)*-50px))}22%,62%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0;transform:translateX(calc(var(--k)*90px)) scale(.35)}}
+@keyframes mkring{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(2.8)}}
+@keyframes mkl{0%{stroke-dashoffset:1;stroke-opacity:0;fill-opacity:0}2%{stroke-opacity:1}68%{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:0}100%{stroke-dashoffset:0;stroke-opacity:0;fill-opacity:1}}
+@keyframes mklogo{from{transform:translateY(40px) scale(.62)}to{transform:scale(.27)}}
+@keyframes mkfr{0%{stroke-dashoffset:1;opacity:0}3%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes mkup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mkbar{from{transform:scaleX(0)}to{transform:none}}
+@keyframes mkeye{0%,93%,100%{transform:none}96.5%{transform:scaleY(.08)}}
+@media(prefers-reduced-motion:no-preference){
+  .s2js .mk:not(.is-in) .mk-in{visibility:hidden}
+  .mk.is-in .mk-b{animation:mkb 2.2s cubic-bezier(.5,0,.3,1) .3s both}
+  .mk-b1{--k:1}.mk-b2{--k:-1}
+  .mk.is-in .mk-ring{animation:mkring .9s ease-out 2.3s both}
+  .mk.is-in .mk-l{animation:mkl 2.4s ease-in-out 2.5s both}
+  .mk.is-in .mk-l2{animation-duration:1.5s;animation-delay:3.4s}
+  .mk.is-in .mk-logo{animation:mklogo .9s cubic-bezier(.6,0,.2,1) 5.2s both}
+  .mk.is-in .mk-fr{animation:mkfr 1.1s ease-in-out 5.3s both}
+  .mk.is-in .mk-ph{animation:fade .5s ease 5.9s both}
+  .mk.is-in .mk-word{animation:mkup .5s ease 6.3s both}
+  .mk.is-in .mk-load{animation:fade .3s ease 6.6s both}
+  .mk.is-in .mk-bar{animation:mkbar 1.1s ease-in-out 6.8s both}
+  .mk.is-in .mk-eye{animation:mkeye 4s ease-in-out 7s infinite}
+}
+/* Le bloc reste fixe à l'écran jusqu'à la fin de l'animation */
+.mk-track{min-width:0}
+@media(prefers-reduced-motion:no-preference){
+  .s2js .mk-track::after{content:"";display:block;height:160vh;height:160svh}
+  .s2js .mk-track>.s2-block{position:sticky;top:var(--mk-top,84px)}
+  .mk.is-scrub:not(.is-done) .mk-eye{animation:none}
+  .mk.is-scrub.is-done .mk-eye{animation-delay:0s}
+}
+@media(max-width:1020px){.mk-grid{gap:36px}}
+@media(max-width:680px){.mk-grid{grid-template-columns:1fr;gap:28px}.mk{justify-self:center}}

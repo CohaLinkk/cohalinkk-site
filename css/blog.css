@@ -230,3 +230,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 #blog #g-top{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
 #blog .card .img{border-radius:16px}
 @media(max-width:700px){#blog .hero{padding:28px 22px}}
+
+/* Lecture des articles : intertitres plus lisibles */
+#blog .art .bx h2{font-size:21px;font-weight:400;line-height:1.25;margin:34px 0 8px}
+#blog .art .bx p+p,#blog .art .bx ul+p{margin-top:10px}
+#blog .art .src h2{font-size:18px;font-weight:400}
+#blog .art .lead{font-size:18px;line-height:1.6}
