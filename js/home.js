@@ -239,3 +239,16 @@
   addEventListener('resize', place);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
+
+/* « Vous utilisez déjà CohaLinkk ? » : les questions se succèdent quand le bloc est visible */
+(function () {
+  var q = document.getElementById('dvQ');
+  if (!q || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var L = ['Comment avez-vous trouvé votre coloc\u00a0?', "Qu'est-ce qui vous a plu dans l'app\u00a0?", 'Que pourrions-nous améliorer\u00a0?'];
+  var k = 0, t = 0;
+  function next() { k = (k + 1) % L.length; q.textContent = L[k]; q.classList.remove('is-in'); void q.offsetWidth; q.classList.add('is-in'); }
+  new IntersectionObserver(function (e) {
+    clearInterval(t);
+    if (e[0].isIntersecting) t = setInterval(next, 3600);
+  }, { threshold: .4 }).observe(q.parentNode);
+})();
