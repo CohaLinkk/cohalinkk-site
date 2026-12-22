@@ -700,4 +700,4 @@ html{scroll-behavior:smooth}
   .mnav--toc a[aria-current="page"]:not(.btn){color:var(--blue)}
   .mnav-2{display:grid;grid-template-columns:1fr 1fr}
 }
-@media(max-width:1020px){.top .mnav .btn--blue{display:flex;justify-content:center}}
+@media(max-width:1020px){.top .mnav .btn--blue{display:flex;justify-content:center;color:#fff;border-radius:10px;font-weight:700}.top .mnav .btn--blue:hover{background:var(--navy);color:#fff}}
