@@ -447,7 +447,7 @@ function draw(){tick=false;
 var vh=innerHeight,h=ph.offsetHeight,top=Math.min(84,vh-h-12),r=track.getBoundingClientRect();
 ph.style.setProperty('--s2-top',top+'px');
 if(!t0&&r.top<vh*.55){t0=Date.now();ph.classList.add('is-in')}
-if(t0&&!wait&&(top-r.top)/Math.max(1,r.height-h)>.35){wait=true;setTimeout(function(){ph.classList.add('is-m2')},Math.max(0,2600-(Date.now()-t0)))}}
+if(t0&&!wait&&(top-r.top)/Math.max(1,r.height-h)>.3){wait=true;setTimeout(function(){ph.classList.add('is-m2')},Math.max(0,2600-(Date.now()-t0)))}}
 function ask(){if(!tick){tick=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);draw();
 /* Création : le bloc reste fixe, l'animation avance avec le défilement et ne revient pas en arrière */

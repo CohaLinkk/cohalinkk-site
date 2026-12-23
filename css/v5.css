@@ -638,7 +638,7 @@ html{scroll-behavior:smooth}
 
 /* Conversation : le téléphone reste fixe le temps que les deux bulles arrivent */
 @media(prefers-reduced-motion:no-preference){
-  .s2js .s2-track::after{content:"";display:block;height:110vh;height:110svh}
+  .s2js .s2-track::after{content:"";display:block;height:200vh;height:200svh}
   .s2js .s2-phone{position:sticky;top:var(--s2-top,84px)}
 }
 @media(min-width:1021px) and (prefers-reduced-motion:no-preference){.s2js .s2-side{position:sticky;top:100px}}
