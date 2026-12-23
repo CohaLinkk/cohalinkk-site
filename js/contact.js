@@ -38,7 +38,7 @@
         say('Merci ! Votre message est bien parti, nous vous répondons très vite.', true);
       })
       .catch(function () {
-        say("Le message n'a pas pu partir. Réessayez dans un instant ou écrivez-nous sur Instagram.");
+        say("Le message n'a pas pu partir. Réessayez dans un instant ou écrivez-nous à contact@cohalinkk.fr.");
       })
       .then(function () { btn.disabled = false; });
   });

@@ -34,7 +34,10 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('js', new Date());
-    gtag('config', GA_ID, { anonymize_ip: true });
+    gtag('config', GA_ID, {
+      cookie_expires: 60 * 60 * 24 * 395, cookie_update: false,            // 13 mois maximum, sans prolongation
+      allow_google_signals: false, allow_ad_personalization_signals: false  // aucune utilisation publicitaire
+    });
   }
 
   /* Clics vers les téléchargements : suivis uniquement si le consentement est donné */

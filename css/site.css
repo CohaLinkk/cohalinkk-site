@@ -1,4 +1,7 @@
 /* CohaLinkk – feuille de style du site (v3) */
+@font-face{font-family:"Roboto";src:url("../assets/v3/roboto-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/v3/roboto-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Roboto";src:url("../assets/v3/roboto-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"Coolvetica";src:url("../assets/v3/coolvetica.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
 
 :root{
@@ -469,7 +472,8 @@ a.press-card:hover{color:var(--ink);border-color:var(--blue);transform:translate
 .dl #status{color:var(--muted)}
 .dl-btns,.dl .stores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .dl-note{font-size:15px;color:var(--muted-2)}
-.legal-wrap{padding:48px 0 0}
+.legal-wrap{padding-top:48px;padding-bottom:88px}
+.legal--solo{padding-bottom:88px}.dl{padding-bottom:72px}
 .legal-grid{display:grid;grid-template-columns:260px minmax(0,720px);gap:56px;align-items:start}
 .legal-toc{position:sticky;top:104px;display:flex;flex-direction:column;gap:8px;font-size:15px}
 .legal-toc b{font-family:var(--display);font-weight:400;font-size:18px;margin-bottom:6px}

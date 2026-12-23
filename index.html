@@ -14,9 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1E40AF">
 <link rel="icon" href="assets/v3/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="preload" href="assets/v3/roboto-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/v3/coolvetica.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/v4.css">
@@ -140,7 +138,7 @@
   <div class="wrap">
     <h2 class="h2 press-h" id="press-t">Ils parlent <span class="hl">de nous.</span></h2>
     <div class="press-logos">
-      <a href="https://www.facebook.com/share/r/1PuuKDKAUX/" target="_blank" rel="noopener" aria-label="Lire l'article de Le Figaro Étudiant (nouvel onglet)"><img src="assets/v3/p-figaro.svg" alt="Le Figaro Étudiant" height="30"><span class="rd">Lire l'article<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+      <a href="https://www.facebook.com/share/r/1PuuKDKAUX/" target="_blank" rel="noopener" aria-label="Voir la vidéo du Figaro Étudiant (nouvel onglet)"><img src="assets/v3/p-figaro.svg" alt="Le Figaro Étudiant" height="30"><span class="rd">Voir la vidéo<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <a href="https://www.leparisien.fr/pyrenees-orientales-66/un-airbnb-de-la-coloc-imagine-par-deux-soeurs-de-baixas-dans-les-pyrenees-orientales-16-09-2025-JGUISCSN2BD4HIP4TMI5GHWLUY.php" target="_blank" rel="noopener" aria-label="Lire l'article de Le Parisien (nouvel onglet)"><img src="assets/v3/p-parisien.png" alt="Le Parisien" height="30"><span class="rd">Lire l'article<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <a href="https://www.lindependant.fr/2025/09/08/cohalinkk-une-nouvelle-application-creee-par-deux-soeurs-pour-mettre-en-relation-colocataires-compatibles-et-proprietaires-responsables-a-perpignan-12878105.php" target="_blank" rel="noopener" aria-label="Lire l'article de L'Indépendant (nouvel onglet)"><img src="assets/v3/p-independant.png" alt="L'Indépendant" height="30"><span class="rd">Lire l'article<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
       <a href="https://ouillade.eu/agenda/p-o-cyrielle-et-romane-foxonet-avec-cohalinkk-elles-reinventent-la-colocation-lesprit-de-conquete-de-deux-soeurs-qui-refusent-la-fatalite-de-la-crise/323610" target="_blank" rel="noopener" aria-label="Lire l'article de Ouillade (nouvel onglet)"><img src="assets/v3/p-ouillade.png" alt="Ouillade" height="30"><span class="rd">Lire l'article<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
@@ -199,8 +197,8 @@
             <div class="zoomer">
               <div class="chat-head"><span class="av">C</span><div><b>Clem</b><small>En ligne</small></div></div>
               <div class="msgs">
-                <div class="bub them ani inl" style="--d:.4s">Salut ! Toujours intéressée par la chambre ?</div>
-                <div class="bub me ani inr" style="--d:1.5s">Oui carrément, je peux réserver ?</div>
+                <div class="bub them ani inl" style="--d:.4s">Salut&nbsp;! Toujours intéressée par la chambre&nbsp;?</div>
+                <div class="bub me ani inr" style="--d:1.5s">Oui carrément, je peux réserver&nbsp;?</div>
                 <div class="bub them ani inl" style="--d:2.7s">Bien sûr, elle est disponible 🙂</div>
               </div>
               <div class="book ani up" style="--d:3.9s">
@@ -232,7 +230,7 @@
     <div class="wrap geo-grid">
       <div class="geo-copy">
         <h2 class="h2" id="geo-t">Déjà présents dans <span class="hl">plus de 15 villes.</span></h2>
-        <p class="lead">Une communauté qui s'étend, <span class="ft">ville après ville</span> : colocataires et propriétaires nous rejoignent partout en France.</p>
+        <p class="lead">Une communauté qui s'étend, <span class="ft">ville après ville</span>&nbsp;: colocataires et propriétaires nous rejoignent partout en France.</p>
         <div class="geo-count" aria-live="off"><b>+<span id="geoN">0</span></b><span>villes<br>en France</span></div>
         <div class="geo-find" id="geoFind">
           <span class="gf-pill">Gratuit · iOS et Android</span>
@@ -265,7 +263,7 @@
         <div class="m-lead">
           <p class="m-p">CohaLinkk est née d'<strong>une réalité que nous avons vécue pendant nos études</strong>.</p>
           <p class="m-p">Nous sommes convaincues que trouver un logement et partager une colocation dans un cadre sécurisé et accessible à tous <mark>ne devrait pas être un parcours compliqué</mark>.</p>
-          <p class="m-p">C'est pourquoi nous avons décidé de créer CohaLinkk : une plateforme pensée pour <strong>faciliter les rencontres</strong>, <strong>simplifier les démarches</strong> et rendre chaque étape de la colocation plus sereine.</p>
+          <p class="m-p">C'est pourquoi nous avons décidé de créer CohaLinkk&nbsp;: une plateforme pensée pour <strong>faciliter les rencontres</strong>, <strong>simplifier les démarches</strong> et rendre chaque étape de la colocation plus sereine.</p>
         </div>
         <figure class="photo reveal" style="margin:0">
           <img src="assets/v3/photo-equipe.webp" alt="Cyrielle et Romane, cofondatrices de CohaLinkk, assises sur un canapé avec Link, la mascotte koala" width="1400" height="1269" loading="lazy">
@@ -351,9 +349,9 @@
       <a class="btn btn--ghost" style="margin-top:24px" href="blog.html">Tous les articles</a>
     </div>
     <div class="post-rows">
-      <a class="post-row reveal" href="blog.html#arnaques-colocation"><span class="cat">Colocataire</span><div><h3>Arnaques à la colocation : 7 signaux pour ne pas se retrouver sans logement</h3><p>Un loyer trop bas, un virement avant la visite… Les bons réflexes pour ne pas perdre votre argent.</p></div><span class="go" aria-hidden="true">Lire</span></a>
-      <a class="post-row reveal" href="blog.html#aides-logement-colocation"><span class="cat">Colocataire</span><div><h3>APL en colocation : qui y a droit et comment la demander</h3><p>Chaque colocataire peut faire sa demande : conditions, calcul et changements de 2026.</p></div><span class="go" aria-hidden="true">Lire</span></a>
-      <a class="post-row reveal" href="blog.html#prix-chambre"><span class="cat">Propriétaire</span><div><h3>Quel loyer pour une chambre en colocation ? La méthode pour fixer le bon prix</h3><p>Prix du marché, surface, charges, plafonds : les étapes pour fixer un loyer juste.</p></div><span class="go" aria-hidden="true">Lire</span></a>
+      <a class="post-row reveal" href="blog.html#arnaques-colocation"><span class="cat">Colocataire</span><div><h3>Arnaques à la colocation&nbsp;: 7 signaux pour ne pas se retrouver sans logement</h3><p>Un loyer trop bas, un virement avant la visite… Les bons réflexes pour ne pas perdre votre argent.</p></div><span class="go" aria-hidden="true">Lire</span></a>
+      <a class="post-row reveal" href="blog.html#aides-logement-colocation"><span class="cat">Colocataire</span><div><h3>APL en colocation&nbsp;: qui y a droit et comment la demander</h3><p>Chaque colocataire peut faire sa demande&nbsp;: conditions, calcul et changements de 2026.</p></div><span class="go" aria-hidden="true">Lire</span></a>
+      <a class="post-row reveal" href="blog.html#prix-chambre"><span class="cat">Propriétaire</span><div><h3>Quel loyer pour une chambre en colocation&nbsp;? La méthode pour fixer le bon prix</h3><p>Prix du marché, surface, charges, plafonds&nbsp;: les étapes pour fixer un loyer juste.</p></div><span class="go" aria-hidden="true">Lire</span></a>
     </div>
   </div>
 </section>
@@ -362,16 +360,16 @@
 <section class="section faq5" id="faq" aria-labelledby="faq-t">
   <div class="wrap faq-grid">
     <div class="reveal">
-      <h2 class="h2" id="faq-t">Une question ?</h2>
+      <h2 class="h2" id="faq-t">Une question&nbsp;?</h2>
       <p class="lead">Les réponses aux questions les plus fréquentes. Et sinon, l'équipe vous répond vite.</p>
       <a class="btn btn--navy" href="faq.html">Toutes les questions</a>
     </div>
     <div class="qa-list reveal">
-<details class="qa"><summary>CohaLinkk est-il gratuit ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Le téléchargement, l'inscription, la recherche, le matching et la messagerie sont gratuits, tout comme la publication d'annonces.</div></details>
-<details class="qa"><summary>Comment fonctionne le matching ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Un algorithme vous propose des colocataires et des logements compatibles avec vos valeurs, votre style de vie et vos passions. Plus votre profil est complet, plus les suggestions sont justes.</div></details>
-<details class="qa"><summary>Les annonces et les profils sont-ils vérifiés ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui, tous. L'identité de chaque utilisateur est contrôlée à partir des pièces fournies, avec l'aide de services de vérification spécialisés.</div></details>
-<details class="qa"><summary>Dois-je envoyer mon dossier à chaque candidature ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Non. Vos documents sont réunis dans l'application, et les propriétaires les consultent directement, sans que vous ayez à les renvoyer.</div></details>
-<details class="qa"><summary>Le paiement est-il sécurisé ?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Les paiements passent par Stripe, un prestataire de paiement sécurisé. Pour être protégé, ne payez jamais en dehors de l'application.</div></details>
+<details class="qa"><summary>CohaLinkk est-il gratuit&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="a">Le téléchargement, l'inscription, la recherche, le matching et la messagerie sont gratuits, tout comme la publication d'annonces.</div></details>
+<details class="qa"><summary>Comment fonctionne le matching&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="a">Un algorithme vous propose des colocataires et des logements compatibles avec vos valeurs, votre style de vie et vos passions. Plus votre profil est complet, plus les suggestions sont justes.</div></details>
+<details class="qa"><summary>Les annonces et les profils sont-ils vérifiés&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Chaque annonce est vérifiée avant sa mise en ligne. Les pièces d'identité sont contrôlées par un partenaire spécialisé, Stripe Connect, et seuls les profils vérifiés peuvent envoyer une demande de réservation.</div></details>
+<details class="qa"><summary>Dois-je envoyer mon dossier à chaque candidature&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="a">Non. Vos documents sont réunis dans l'application et transmis automatiquement au propriétaire à chaque candidature envoyée. Un seul dossier pour plusieurs candidatures.</div></details>
+<details class="qa"><summary>Le paiement est-il sécurisé&nbsp;?<span class="pm" aria-hidden="true"></span></summary><div class="a">Oui. Les paiements passent par Stripe, un prestataire de paiement sécurisé. Pour être protégé, ne payez jamais en dehors de l'application.</div></details>
     </div>
   </div>
 </section>
@@ -379,7 +377,7 @@
 <!-- ========== AVIS ========== -->
 <section class="avis5" aria-labelledby="avis-t">
   <div class="wrap">
-    <p id="avis-t">Vous utilisez CohaLinkk ? Dites-nous ce que vous en pensez, nous lisons tout.</p>
+    <p id="avis-t">Vous utilisez CohaLinkk&nbsp;? Dites-nous ce que vous en pensez, nous lisons tout.</p>
     <span><a href="https://apps.apple.com/fr/app/cohalinkk/id6747823273" target="_blank" rel="noopener">Avis sur l'App Store</a><a href="https://play.google.com/store/apps/details?id=fr.cohalinkk.app" target="_blank" rel="noopener">Avis sur Google Play</a></span>
   </div>
 </section>
@@ -403,8 +401,8 @@
         </div>
       </div>
       <div class="qr">
-        <div data-qr="https://cohalinkk.fr/app.html" style="width:156px;height:156px"></div>
-        <span>Sur ordinateur ?<br>Scannez avec votre téléphone</span>
+        <img src="assets/v3/qr-app.svg" width="156" height="156" alt="QR code de téléchargement de CohaLinkk, pour iPhone et Android">
+        <span>Sur ordinateur&nbsp;?<br>Scannez avec votre téléphone</span>
       </div>
     </div>
   </div>
@@ -431,7 +429,6 @@
   <p class="foot-bottom">© 2026 CohaLinkk. Tous droits réservés.</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script src="js/consent.js" defer></script>
 <script src="js/site.js" defer></script>
 <script src="js/home.js" defer></script>

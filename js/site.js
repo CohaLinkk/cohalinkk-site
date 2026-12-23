@@ -145,23 +145,6 @@
       if (!video.paused) requestAnimationFrame(sync);
     }
   }
-
-  /* QR code de téléchargement (bibliothèque qrcode-generator, chargée par la page) */
-  var qr = document.querySelector('[data-qr]');
-  function drawQr() {
-    if (!window.qrcode) return false;
-    var q = window.qrcode(0, 'M');
-    q.addData(qr.getAttribute('data-qr'));
-    q.make();
-    qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    var svg = qr.querySelector('svg');
-    if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR code vers la page de téléchargement de CohaLinkk'); }
-    return true;
-  }
-  /* la bibliothèque peut arriver après ce script : on réessaie pendant 15 secondes */
-  if (qr && !drawQr()) {
-    var tries = 0, wait = setInterval(function () { if (drawQr() || ++tries > 75) clearInterval(wait); }, 200);
-  }
 })();
 
 /* CTA de téléchargement collant sur mobile : visible après le premier écran, masqué près du pied de page */
