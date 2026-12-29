@@ -726,4 +726,16 @@ html{scroll-behavior:smooth}
 .fr-l li small{margin-top:2px;font-size:16px;line-height:1.5;color:var(--muted)}
 @media(max-width:900px){.fr-g{grid-template-columns:1fr;gap:44px}}
 @media(max-width:480px){.fr-m{gap:6px}.fr-m li{padding:14px 4px}.fr-m small{font-size:13px}.fr-m b{font-size:19px}.fr-m .fr-1 b{font-size:24px}}
+/* Frais : phrase mise en avant sous le texte */
+.fr .fr-d{margin:20px 0 0;max-width:30ch;font:400 clamp(21px,2vw,26px)/1.25 var(--display);letter-spacing:.012em;color:var(--blue);text-wrap:balance}
+/* Frais : lignes, coches et mois apparaissent l'un après l'autre au défilement */
+@media(prefers-reduced-motion:no-preference){
+  .js .fr-l.reveal,.js .fr-m.reveal{opacity:1;transform:none}
+  .js .fr-l li.reveal:not(.is-on){transform:translateX(-28px)}
+  .js .fr-l .fr-c{transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.4) calc(var(--d,0s) + .3s)}
+  .js .fr-l .is-on .fr-c{transform:none}
+  .js .fr-m li{opacity:0;transform:translateY(20px) scale(.9);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.3,1.2)}
+  .js .fr-m.is-on li{opacity:1;transform:none}
+  .js .fr-m li:nth-child(2){transition-delay:.25s}.js .fr-m li:nth-child(3){transition-delay:.4s}.js .fr-m li:nth-child(4){transition-delay:.55s}
+}
 .fr-k{margin:0 0 10px;font-weight:500;font-size:16px;color:var(--navy)}

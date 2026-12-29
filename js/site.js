@@ -72,6 +72,9 @@
   }
 
   /* Apparitions, surlignage, frise, compteurs : un seul observateur */
+  /* Rubrique des frais : chaque ligne apparaît à son tour */
+  document.querySelectorAll('.fr h2, .fr .lead, .fr-k, .fr-n, .fr-l h3').forEach(function (el) { el.classList.add('reveal'); });
+  document.querySelectorAll('.fr-l li').forEach(function (el, i) { el.classList.add('reveal'); el.style.setProperty('--d', (i * 0.12) + 's'); });
   var targets = document.querySelectorAll('.reveal, .hl, .story, [data-count]');
   if (!('IntersectionObserver' in window) || reduce) {
     targets.forEach(function (el) {
