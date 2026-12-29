@@ -727,7 +727,7 @@ html{scroll-behavior:smooth}
 @media(max-width:900px){.fr-g{grid-template-columns:1fr;gap:44px}}
 @media(max-width:480px){.fr-m{gap:6px}.fr-m li{padding:14px 4px}.fr-m small{font-size:13px}.fr-m b{font-size:19px}.fr-m .fr-1 b{font-size:24px}}
 /* Frais : phrase mise en avant sous le texte */
-.fr .fr-d{margin:20px 0 0;max-width:30ch;font:400 clamp(21px,2vw,26px)/1.25 var(--display);letter-spacing:.012em;color:var(--blue);text-wrap:balance}
+.fr .fr-d{margin:20px 0 28px;max-width:30ch;font:400 clamp(21px,2vw,26px)/1.25 var(--display);letter-spacing:.012em;color:var(--blue);text-wrap:balance}
 /* Frais : lignes, coches et mois apparaissent l'un après l'autre au défilement */
 @media(prefers-reduced-motion:no-preference){
   .js .fr-l.reveal,.js .fr-m.reveal{opacity:1;transform:none}
