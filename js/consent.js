@@ -1,7 +1,7 @@
 /* Consentement aux cookies : Google Analytics (mesure d'audience) n'est chargé qu'après acceptation.
    Choix conservé 6 mois, modifiable à tout moment via « Gérer les cookies » (pied de page). */
 (function () {
-  var GA_ID = 'G-RRTB0GM5SN', KEY = 'coha_consent', MAX_AGE = 1000 * 60 * 60 * 24 * 182;
+  var GA_ID = 'G-RRTB0GM5SN', KEY = 'coha_consent_v3', MAX_AGE = 1000 * 60 * 60 * 24 * 182;
   var loaded = false, banner = null;
 
   function read() {
