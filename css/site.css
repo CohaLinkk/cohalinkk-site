@@ -499,3 +499,32 @@ a.press-card:hover{color:var(--ink);border-color:var(--blue);transform:translate
 .cookie-t{font-family:var(--display);font-size:18px;color:var(--ink)}
 .cookie-btns{display:flex;gap:10px}.cookie-btns .btn{flex:1;justify-content:center;padding:12px 14px}
 @media(max-width:520px){.cookie{left:10px;right:10px;bottom:10px;max-width:none}}
+
+/* Conditions : l'essentiel, puis articles repliables */
+.cg-e{margin-bottom:64px}
+.legal .cg-e h2{margin-top:0}
+.cg-e dl{margin:0}
+.cg-e dl>div{display:grid;grid-template-columns:210px 1fr;gap:8px 32px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.cg-e dt{font-weight:500;font-size:17px;line-height:1.5;color:var(--navy)}
+.cg-e dd{margin:0;font-size:16.5px;line-height:1.6;color:var(--muted)}
+.legal .cg-e h3{margin:36px 0 12px}
+.cg-a{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.cg-a th,.cg-a td{padding:13px 12px 13px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);color:var(--muted);font-weight:400}
+.cg-a th{color:var(--navy);font-weight:500}
+.legal .cg-n{margin:20px 0 0;font-size:15.5px}
+.cg-h{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;margin-bottom:14px}
+.legal .cg-h h2{margin:0}
+.cg-h button{min-height:44px;padding:8px 0;border:0;background:none;color:var(--blue);font:500 16px/1.2 inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cg{border-top:1px solid var(--rule);scroll-margin-top:90px}
+.cg:last-of-type{border-bottom:1px solid var(--rule)}
+.cg summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px 0;cursor:pointer;list-style:none}
+.cg summary::-webkit-details-marker{display:none}
+.legal .cg-t{margin:0;font-weight:500;font-size:17.5px;line-height:1.4;color:var(--navy)}
+.cg summary:hover .cg-t{color:var(--blue)}
+.cg-i{position:relative;flex:none;width:18px;height:18px}
+.cg-i::before,.cg-i::after{content:"";position:absolute;left:1px;top:8px;width:16px;height:1.5px;background:var(--navy);transition:transform .25s ease}
+.cg-i::after{transform:rotate(90deg)}
+.cg[open] .cg-i::after{transform:none}
+.cg-b{padding:0 0 26px}
+.cg-b>:first-child{margin-top:0}
+@media(max-width:640px){.cg-e dl>div{grid-template-columns:1fr}.cg-a{font-size:15px}.cg-a th,.cg-a td{padding-right:8px}}
